@@ -1,11 +1,12 @@
 import { createWriteStream } from 'fs'
-import { readdir } from 'fs/promises'
-import { join, normalize } from 'path'
+import { readdir, readFile } from 'fs/promises'
+import { join, normalize, posix } from 'path'
 import { Stream } from 'stream'
-import { Builder, BuilderContext, BuilderOutput, createBuilder } from '@angular-devkit/architect'
-import { JsonObject } from '@angular-devkit/core'
+// Type-only imports are marked, so the tests can run this file in Node without compiling it
+import { type Builder, type BuilderContext, type BuilderOutput, createBuilder } from '@angular-devkit/architect'
+import type { JsonObject } from '@angular-devkit/core'
 import { SitemapStream } from 'sitemap'
-import { SitemapBuilderOptions } from './schema'
+import type { SitemapBuilderOptions } from './schema'
 
 /**
  * @internal
@@ -51,6 +52,36 @@ function streamToPromise(stream: Stream) {
 }
 
 /**
+ * Tells whether a route's path matches one of the patterns: globs, or regular expressions written as `/pattern/flags`
+ *
+ * @internal
+ */
+function routeMatcher(patterns: string[]) {
+    const tests = patterns.map(pattern => {
+        const regExp = /^\/(.*)\/([a-z]*)$/s.exec(pattern)
+        if (regExp) {
+            const exp = new RegExp(regExp[1], regExp[2])
+            // search() ignores lastIndex, which test() keeps between calls with the g and y flags
+            return (route: string) => route.search(exp) != -1
+        }
+        return (route: string) => posix.matchesGlob(route, pattern)
+    })
+    return (route: string) => tests.some(test => test(route))
+}
+
+/**
+ * Whether the page only redirects elsewhere, with a `<meta http-equiv="refresh">` that has a URL, as Angular
+ * prerenders routes with `redirectTo`
+ *
+ * @internal
+ */
+function isRedirect(html: string) {
+    return Array.from(html.matchAll(/<meta\b[^>]*>/gi))
+        .some(([tag]) => /\bhttp-equiv\s*=\s*["']?refresh\b/i.test(tag)
+            && /\bcontent\s*=\s*["'][^"']*\burl\s*=/i.test(tag))
+}
+
+/**
  * Angular builder for generating sitemap from prerendered routes
  */
 const sitemapBuilder: Builder<SitemapBuilderOptions & JsonObject> = createBuilder(async (options: SitemapBuilderOptions, context: BuilderContext): Promise<BuilderOutput> => {
@@ -71,10 +102,20 @@ const sitemapBuilder: Builder<SitemapBuilderOptions & JsonObject> = createBuilde
     context.reportStatus(`Generating sitemap in ${targetFile}.`)
 
     try {
-        const files = await findFiles(srcDirectory, 'index.html')
+        const found = await findFiles(srcDirectory, 'index.html')
 
-        if (!files.length) {
+        if (!found.length) {
             throw new Error(`No matching files found in ${srcDirectory}.`)
+        }
+
+        const excluded = routeMatcher(options.exclude ?? [])
+        const files = new Array<string>()
+        for (const file of found) {
+            if (excluded(file))
+                continue
+            if ((options.skipRedirects ?? true) && isRedirect(await readFile(join(srcDirectory, file, 'index.html'), 'utf8')))
+                continue
+            files.push(file)
         }
 
         const sitemap = new SitemapStream({ hostname: options.baseUrl })

@@ -39,4 +39,12 @@ export interface SitemapBuilderOptions {
    * Include trailing slash in the URLs; disabling this option will likely cause redirects when serving prerendered pages
    */
   trailingSlash?: boolean;
+  /**
+   * Routes to leave out, as globs (e.g. `admin/**`) or regular expressions written as `/pattern/flags` (e.g. `/^(admin|account)/i`), matched against the route's path without the leading slash (e.g. `blog/first-post`; the root route is an empty string)
+   */
+  exclude?: string[];
+  /**
+   * Leave out pages that only redirect elsewhere, as Angular prerenders routes with `redirectTo` (a `<meta http-equiv="refresh">` with a URL)
+   */
+  skipRedirects?: boolean;
 }

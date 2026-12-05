@@ -26,6 +26,7 @@
         "watch": "yarn build --watch",
         "build": "rollup -c rollup.config.ts --configPlugin \"@rollup/plugin-typescript={tsconfig:'tsconfig.spec.json'}\"",
         "lint": "npx eslint .",
+        "test": "node --test \"src/**/*.spec.ts\"",
         "lint:fix": "yarn lint --fix",
         "docs": "npx compodoc -c .compodocrc.json",
         "docs:json": "yarn docs --exportFormat json --output ../demo/src/app/sitemap"
