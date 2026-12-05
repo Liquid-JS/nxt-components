@@ -189,21 +189,17 @@ export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewChecked
      * Enter in one of the value inputs accepts a popup dialog. In an inline one it shows the typed value as the
      * color's, as leaving the input does, and the event goes on to the page
      */
-    onInputEnter(event: Event, hexInput?: HTMLInputElement) {
+    onInputEnter(event: Event) {
         if (this.dialogDisplay == DialogDisplayEnum.popup) {
             this.onAccept(event)
-        } else if (hexInput) {
-            this.onHexCommit(hexInput)
         } else {
             this.updateColorPicker()
         }
     }
 
-    /** Shows the hex input's text in the output format, also when it already meant the color (e.g. `00f` for `#0000ff`) */
-    onHexCommit(input: HTMLInputElement) {
+    /** Updates the hex text, which typing leaves as it was, so the input shows the typed color in the output format */
+    onHexCommit() {
         this.updateColorPicker()
-        // The [value] binding only writes text that changed, and the color's text hasn't
-        input.value = this.hexText ?? ''
     }
 
     onDialogKeydown(event: KeyboardEvent) {

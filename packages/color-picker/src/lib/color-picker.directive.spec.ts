@@ -286,6 +286,28 @@ describe('ColorPickerDirective inline by keyboard', () => {
         expect(fixture.componentInstance.color()).toBe('#ff0000')
     })
 
+    it('should show typed numbers that mean the current value in the output format on Enter and blur', async () => {
+        (fixture.nativeElement.querySelector('.color-picker__input-type-arrow') as HTMLElement).click()
+        await render()
+        const [red, green] = Array.from(fixture.nativeElement.querySelectorAll('.color-picker__input-field input') as NodeListOf<HTMLInputElement>)
+        expect([red.value, green.value]).toEqual(['255', '0'])
+
+        red.value = '0255'
+        red.dispatchEvent(new Event('input', { bubbles: true }))
+        await render()
+        keyup(red, 'Enter')
+        await render()
+        expect(red.value).toBe('255')
+
+        green.value = '000'
+        green.dispatchEvent(new Event('input', { bubbles: true }))
+        await render()
+        green.dispatchEvent(new FocusEvent('blur'))
+        await render()
+        expect(green.value).toBe('0')
+        expect(fixture.componentInstance.color()).toBe('#ff0000')
+    })
+
     it('should leave Escape and Enter elsewhere on the page alone', async () => {
         await type('00f')
         const page = fixture.nativeElement.querySelector('.page') as HTMLElement
