@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.3.0](https://github.com/Liquid-JS/nxt-components/compare/v22.2.1...v22.3.0) (2026-12-05)
+
+### Bug Fixes
+
+* **sitemap:** accept every 22.x release of @angular-devkit/architect ([564330c](https://github.com/Liquid-JS/nxt-components/commit/564330cc378082c638001a1d3ca14f48f424e9bd))
+* **sitemap:** type the builder with the public Builder type ([3063637](https://github.com/Liquid-JS/nxt-components/commit/30636376ab569d5565384d94832a4afed548d46d))
+
+### Features
+
+* **sitemap:** exclude routes, leave out redirect pages ([befcb67](https://github.com/Liquid-JS/nxt-components/commit/befcb67ef81ef6ddbb77daf2b6270d9e13810e4c))
+
 ## [22.2.1](https://github.com/Liquid-JS/nxt-components/compare/v22.2.0...v22.2.1) (2026-11-18)
 
 ### Bug Fixes

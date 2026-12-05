@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.3.0](https://github.com/Liquid-JS/nxt-components/compare/v22.2.1...v22.3.0) (2026-12-05)
+
+### Bug Fixes
+
+* **color-picker:** leave Escape and Enter to the page in an inline dialog ([b04a394](https://github.com/Liquid-JS/nxt-components/commit/b04a394a17dde51837468b8ad749dbe22ca6bbcb))
+* **color-picker:** reformat hex text that already means the color ([95383c1](https://github.com/Liquid-JS/nxt-components/commit/95383c19b0779491479fb04f6516b0086288e096))
+* **color-picker:** reformat number text that already means the value ([fa3087f](https://github.com/Liquid-JS/nxt-components/commit/fa3087fd07d752edb823843c407e2df30c06d28e))
+* **color-picker:** select the color with OK in an inline dialog ([0e9e81d](https://github.com/Liquid-JS/nxt-components/commit/0e9e81df035d09c7e8b33c50b599dfbac249d01f))
+
 ## [22.2.1](https://github.com/Liquid-JS/nxt-components/compare/v22.2.0...v22.2.1) (2026-11-18)
 
 ### Bug Fixes

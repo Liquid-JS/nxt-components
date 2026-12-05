@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.3.0](https://github.com/Liquid-JS/nxt-components/compare/v22.2.1...v22.3.0) (2026-12-05)
+
+**Note:** Version bump only for package demo
+
 ## [22.2.1](https://github.com/Liquid-JS/nxt-components/compare/v22.2.0...v22.2.1) (2026-11-18)
 
 ### Bug Fixes
