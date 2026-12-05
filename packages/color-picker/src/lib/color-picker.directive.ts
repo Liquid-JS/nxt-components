@@ -209,9 +209,9 @@ export class ColorPickerDirective implements OnChanges, OnDestroy {
     /** Slider name and current color, emit when slider dragging ends */
     readonly sliderDragEnd = output<SliderChangeEvent>()
 
-    /** Color select canceled, emit when Cancel button is pressed */
-    readonly colorSelect = output<string>()
     /** Selected color value, emit when OK button pressed or user clicks outside (if saveClickOutside is true) */
+    readonly colorSelect = output<string>()
+    /** Color select canceled, emit when Cancel button is pressed */
     readonly colorSelectCancel = output<void>()
     /** Changed color value, emit when color changes */
     readonly nxtColorChange = output<string>()
