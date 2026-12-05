@@ -22,8 +22,8 @@ import { TextDirective } from '../text.directive'
         TextDirective
     ],
     host: {
-        '(document:keyup.esc)': 'onCancel($event)',
-        '(document:keyup.enter)': 'onAccept($event)',
+        '(document:keyup.esc)': 'onDocumentEscape($event)',
+        '(document:keyup.enter)': 'onDocumentEnter($event)',
         '(document:mousedown)': 'onFocusChange($event)',
         '(document:focusin)': 'onFocusChange($event)',
         '(click)': 'onClick($event)'
@@ -149,7 +149,7 @@ export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewChecked
     }
 
     onAccept(event: Event) {
-        // Listened for on the document, so only an open dialog handles it
+        // Also called for Enter on the page, so only an open dialog handles it
         if (!this.show) {
             return
         }
@@ -169,6 +169,32 @@ export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewChecked
                     this.callbacks?.focusTrigger()
                 }
             }
+        }
+    }
+
+    /** Escape anywhere on the page cancels a popup dialog; an inline one stays as it is */
+    onDocumentEscape(event: Event) {
+        if (this.dialogDisplay == DialogDisplayEnum.popup) {
+            this.onCancel(event)
+        }
+    }
+
+    /** Enter anywhere on the page accepts a popup dialog; an inline one leaves it to the page */
+    onDocumentEnter(event: Event) {
+        if (this.dialogDisplay == DialogDisplayEnum.popup) {
+            this.onAccept(event)
+        }
+    }
+
+    /**
+     * Enter in one of the value inputs accepts a popup dialog. In an inline one it shows the typed value as the
+     * color's, as leaving the input does, and the event goes on to the page
+     */
+    onInputEnter(event: Event) {
+        if (this.dialogDisplay == DialogDisplayEnum.popup) {
+            this.onAccept(event)
+        } else {
+            this.updateColorPicker()
         }
     }
 

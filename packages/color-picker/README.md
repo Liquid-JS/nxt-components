@@ -88,6 +88,10 @@ the dialog by keyboard:
 -   **Enter** keeps the color and **Escape** goes back to the color the dialog opened with. Both close the dialog
     and return focus to the field.
 
+An inline dialog (`dialogDisplay="inline"`) is part of the page, so it leaves Escape and Enter to the page: Enter in
+one of its inputs shows the typed color in the input and goes on to the page's own listeners, and Escape doesn't
+change the color. The Cancel button still goes back to the color the dialog started with.
+
 The field has `aria-haspopup="dialog"` and `aria-expanded`, the dialog, its sliders, inputs and buttons and the
 preset colors are named, and the sliders announce their values. The format arrows and the preset colors work with
 Enter and Space.
