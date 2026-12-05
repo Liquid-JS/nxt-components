@@ -50,11 +50,12 @@ describe('ColorPickerDirective', () => {
 })
 
 @Component({
-    template: '<input [nxtColor]="color()" (nxtColorChange)="color.set($event)" (colorSelectCancel)="cancelled = cancelled + 1" outputFormat="hex" alphaChannel="disabled" />',
+    template: '<input [nxtColor]="color()" (nxtColorChange)="color.set($event)" (colorSelect)="selected = $event" (colorSelectCancel)="cancelled = cancelled + 1" outputFormat="hex" alphaChannel="disabled" />',
     imports: [ColorPickerDirective]
 })
 class KeyboardHostComponent {
     readonly color = signal('#ff0000')
+    selected?: string
     cancelled = 0
 }
 
@@ -179,6 +180,29 @@ describe('ColorPickerDirective by keyboard', () => {
         expect(document.activeElement).toBe(sliders()[0])
     })
 
+    it('should accept the typed color with Enter in an input and keep the event in the dialog', async () => {
+        key(input, { key: 'ArrowDown' })
+        await render()
+        const hex = dialog()!.querySelector<HTMLInputElement>('.color-picker__input-field input')!
+        let reachedPage = false
+        const listener = () => reachedPage = true
+        document.addEventListener('keyup', listener)
+
+        hex.focus()
+        hex.value = '00f'
+        hex.dispatchEvent(new Event('input', { bubbles: true }))
+        const event = key(hex, { key: 'Enter' }, 'keyup')
+        await render()
+        document.removeEventListener('keyup', listener)
+
+        expect(event.defaultPrevented).toBeTrue()
+        expect(reachedPage).toBeFalse()
+        expect(fixture.componentInstance.color()).toBe('#0000ff')
+        expect(fixture.componentInstance.selected).toBe('#0000ff')
+        expect(dialog()).toBeNull()
+        expect(document.activeElement).toBe(input)
+    })
+
     it('should leave Escape alone while the dialog is closed', async () => {
         key(input, { key: 'ArrowDown' })
         await render()
@@ -188,6 +212,135 @@ describe('ColorPickerDirective by keyboard', () => {
         key(document.body, { key: 'Escape' }, 'keyup')
         await render()
         expect(fixture.componentInstance.cancelled).toBe(1)
+    })
+})
+
+@Component({
+    template: `<div class="page">
+    <div dialogDisplay="inline" [okButton]="true" [cancelButton]="true" [nxtColor]="color()" (nxtColorChange)="color.set($event)" (colorSelect)="selected = $event" (colorSelectCancel)="cancelled = cancelled + 1" outputFormat="hex" alphaChannel="disabled"></div>
+</div>`,
+    imports: [ColorPickerDirective],
+    host: {
+        '(keyup)': 'keys.push($event)'
+    }
+})
+class InlineKeyboardHostComponent {
+    readonly color = signal('#ff0000')
+    readonly keys = new Array<KeyboardEvent>()
+    selected?: string
+    cancelled = 0
+}
+
+describe('ColorPickerDirective inline by keyboard', () => {
+    let fixture: ComponentFixture<InlineKeyboardHostComponent>
+
+    const render = async () => {
+        fixture.detectChanges()
+        await fixture.whenStable()
+        fixture.detectChanges()
+    }
+    const keyup = (target: Element, key: string) => {
+        const event = new KeyboardEvent('keyup', { key, bubbles: true, cancelable: true })
+        target.dispatchEvent(event)
+        return event
+    }
+    const hexInput = () => fixture.nativeElement.querySelector('.color-picker__input-field input') as HTMLInputElement
+    const button = (text: string) => [...fixture.nativeElement.querySelectorAll('button')]
+        .find((el: HTMLButtonElement) => el.textContent?.trim() == text) as HTMLButtonElement
+    const type = async (value: string) => {
+        hexInput().value = value
+        hexInput().dispatchEvent(new Event('input', { bubbles: true }))
+        await render()
+    }
+
+    beforeEach(async () => {
+        fixture = TestBed.createComponent(InlineKeyboardHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        await render()
+    })
+
+    afterEach(() => fixture.destroy())
+
+    it('should take the typed color with Enter in an input and let the event reach the page', async () => {
+        await type('00f')
+        const event = keyup(hexInput(), 'Enter')
+        await render()
+
+        expect(fixture.componentInstance.color()).toBe('#0000ff')
+        expect(hexInput().value).toBe('#0000ff')
+        expect(fixture.componentInstance.keys).toEqual([event])
+        expect(event.defaultPrevented).toBeFalse()
+        expect(fixture.nativeElement.querySelector('.color-picker')).not.toBeNull()
+    })
+
+    it('should show typed hex text that means the current color in the output format on Enter and blur', async () => {
+        await type('f00')
+        keyup(hexInput(), 'Enter')
+        await render()
+        expect(hexInput().value).toBe('#ff0000')
+
+        await type('FF0000')
+        hexInput().dispatchEvent(new FocusEvent('blur'))
+        await render()
+        expect(hexInput().value).toBe('#ff0000')
+        expect(fixture.componentInstance.color()).toBe('#ff0000')
+    })
+
+    it('should show typed numbers that mean the current value in the output format on Enter and blur', async () => {
+        (fixture.nativeElement.querySelector('.color-picker__input-type-arrow') as HTMLElement).click()
+        await render()
+        const [red, green] = Array.from(fixture.nativeElement.querySelectorAll('.color-picker__input-field input') as NodeListOf<HTMLInputElement>)
+        expect([red.value, green.value]).toEqual(['255', '0'])
+
+        red.value = '0255'
+        red.dispatchEvent(new Event('input', { bubbles: true }))
+        await render()
+        keyup(red, 'Enter')
+        await render()
+        expect(red.value).toBe('255')
+
+        green.value = '000'
+        green.dispatchEvent(new Event('input', { bubbles: true }))
+        await render()
+        green.dispatchEvent(new FocusEvent('blur'))
+        await render()
+        expect(green.value).toBe('0')
+        expect(fixture.componentInstance.color()).toBe('#ff0000')
+    })
+
+    it('should leave Escape and Enter elsewhere on the page alone', async () => {
+        await type('00f')
+        const page = fixture.nativeElement.querySelector('.page') as HTMLElement
+
+        const escape = keyup(page, 'Escape')
+        const enter = keyup(document.body, 'Enter')
+        await render()
+
+        expect(escape.defaultPrevented).toBeFalse()
+        expect(enter.defaultPrevented).toBeFalse()
+        expect(fixture.componentInstance.keys).toEqual([escape])
+        expect(fixture.componentInstance.color()).toBe('#0000ff')
+        expect(fixture.componentInstance.cancelled).toBe(0)
+    })
+
+    it('should select the color with the OK button and stay open', async () => {
+        await type('00f')
+        button('OK').click()
+        await render()
+
+        expect(fixture.componentInstance.selected).toBe('#0000ff')
+        expect(fixture.componentInstance.color()).toBe('#0000ff')
+        expect(fixture.nativeElement.querySelector('.color-picker')).not.toBeNull()
+    })
+
+    it('should still cancel with the Cancel button', async () => {
+        await type('00f')
+        button('Cancel').click()
+        await render()
+
+        expect(fixture.componentInstance.color()).toBe('#ff0000')
+        expect(fixture.componentInstance.cancelled).toBe(1)
+        expect(fixture.componentInstance.selected).toBeUndefined()
     })
 })
 

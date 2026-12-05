@@ -117,7 +117,7 @@
                     nxtText
                     [rg]="100"
                     [value]="hslaText?.l?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onValueInput($event)" />
                 <span class="color-picker__input-field-label">V</span>
             </div>
@@ -132,7 +132,7 @@
                     nxtText
                     [rg]="1"
                     [value]="formatAlpha(hslaText?.a)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onAlphaInput($event)" />
                 <span class="color-picker__input-field-label">A</span>
             </div>
@@ -149,7 +149,7 @@
                     nxtText
                     [rg]="360"
                     [value]="hslaText?.h?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onHueInput($event)" />
                 <span class="color-picker__input-field-label">H</span>
             </div>
@@ -162,7 +162,7 @@
                     nxtText
                     [rg]="100"
                     [value]="hslaText?.s?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onSaturationInput($event)" />
                 <span class="color-picker__input-field-label">S</span>
             </div>
@@ -175,7 +175,7 @@
                     nxtText
                     [rg]="100"
                     [value]="hslaText?.l?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onLightnessInput($event)" />
                 <span class="color-picker__input-field-label">L</span>
             </div>
@@ -190,7 +190,7 @@
                     nxtText
                     [rg]="1"
                     [value]="formatAlpha(hslaText?.a)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onAlphaInput($event)" />
                 <span class="color-picker__input-field-label">A</span>
             </div>
@@ -206,7 +206,7 @@
                     nxtText
                     [rg]="255"
                     [value]="rgbaText?.r?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onRedInput($event)" />
                 <span class="color-picker__input-field-label">R</span>
             </div>
@@ -219,7 +219,7 @@
                     nxtText
                     [rg]="255"
                     [value]="rgbaText?.g?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onGreenInput($event)" />
                 <span class="color-picker__input-field-label">G</span>
             </div>
@@ -232,7 +232,7 @@
                     nxtText
                     [rg]="255"
                     [value]="rgbaText?.b?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onBlueInput($event)" />
                 <span class="color-picker__input-field-label">B</span>
             </div>
@@ -247,7 +247,7 @@
                     nxtText
                     [rg]="1"
                     [value]="formatAlpha(hslaText?.a)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onAlphaInput($event)" />
                 <span class="color-picker__input-field-label">A</span>
             </div>
@@ -263,7 +263,7 @@
                     nxtText
                     [rg]="100"
                     [value]="cmykText?.c?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onCyanInput($event)" />
                 <span class="color-picker__input-field-label">C</span>
             </div>
@@ -276,7 +276,7 @@
                     nxtText
                     [rg]="100"
                     [value]="cmykText?.m?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onMagentaInput($event)" />
                 <span class="color-picker__input-field-label">M</span>
             </div>
@@ -289,7 +289,7 @@
                     nxtText
                     [rg]="100"
                     [value]="cmykText?.y?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onYellowInput($event)" />
                 <span class="color-picker__input-field-label">Y</span>
             </div>
@@ -302,7 +302,7 @@
                     nxtText
                     [rg]="100"
                     [value]="cmykText?.k?.toFixed(0)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onBlackInput($event)" />
                 <span class="color-picker__input-field-label">K</span>
             </div>
@@ -317,7 +317,7 @@
                     nxtText
                     [rg]="1"
                     [value]="formatAlpha(cmykText?.a)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onAlphaInput($event)" />
                 <span class="color-picker__input-field-label">A</span>
             </div>
@@ -328,8 +328,8 @@
                 <input [attr.aria-label]="texts().hex"
                     nxtText
                     [value]="hexText"
-                    (blur)="onHexInput()"
-                    (keyup.enter)="onAccept($event)"
+                    (blur)="onHexCommit()"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onHexInput($event)" />
                 <span class="color-picker__input-field-label">Hex</span>
             </div>
@@ -344,7 +344,7 @@
                     nxtText
                     [rg]="1"
                     [value]="formatAlpha(hexAlpha)"
-                    (keyup.enter)="onAccept($event)"
+                    (keyup.enter)="onInputEnter($event)"
                     (newValue)="onAlphaInput($event)" />
                 <span class="color-picker__input-field-label">A</span>
             </div>
