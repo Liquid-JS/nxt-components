@@ -34,6 +34,32 @@ ng add nxt-sitemap
 }
 ```
 
+### Leaving out routes
+
+`exclude` leaves out routes whose path matches one of its patterns. The path has no leading or trailing slash, as in
+the router configuration (`blog/first-post`; the root route is an empty string). A pattern is a glob, or a regular
+expression written as `/pattern/flags`:
+
+```json
+"options": {
+    "srcDirectory": "./dist/demo/browser",
+    "baseUrl": "https://example.com",
+    "exclude": [
+        "admin{,/**}",
+        "blog/*/edit",
+        "/^(drafts|preview)(\\/|$)/i"
+    ]
+}
+```
+
+A glob's `*` matches within one segment of the path and `**` across segments, so `admin/**` leaves out the pages
+under `admin` but not `admin` itself; `admin{,/**}` leaves out both. In a regular expression, a slash in the path
+needs a backslash, written twice in JSON.
+
+Pages that only redirect elsewhere are left out too: Angular prerenders a route with `redirectTo` as a page with a
+`<meta http-equiv="refresh">` to the target, and the sitemap leaves out every page whose refresh has a URL. Set
+`skipRedirects` to `false` to list them.
+
 ### Generating the sitemap
 
 ```sh

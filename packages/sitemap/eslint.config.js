@@ -20,6 +20,17 @@ export default config(
     },
     {
         files: [
+            '**/*.spec.ts'
+        ],
+        rules: {
+            // node:test's describe() and it() return promises the runner waits for
+            '@typescript-eslint/no-floating-promises': ['error', {
+                allowForKnownSafeCalls: [{ from: 'package', name: ['describe', 'it'], package: 'node:test' }]
+            }]
+        }
+    },
+    {
+        files: [
             '**/*.html'
         ],
         rules: {}

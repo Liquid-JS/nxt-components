@@ -9284,7 +9284,7 @@ __metadata:
     rollup-plugin-copy: "npm:^3.5.0"
     sitemap: "npm:^10.0.0"
   peerDependencies:
-    "@angular-devkit/architect": ^0.2200.0
+    "@angular-devkit/architect": ">=0.2200.0 <0.2300.0"
     "@angular-devkit/core": ^22.0.0
     "@angular-devkit/schematics": ^22.0.0
   languageName: unknown
