@@ -273,6 +273,19 @@ describe('ColorPickerDirective inline by keyboard', () => {
         expect(fixture.nativeElement.querySelector('.color-picker')).not.toBeNull()
     })
 
+    it('should show typed hex text that means the current color in the output format on Enter and blur', async () => {
+        await type('f00')
+        keyup(hexInput(), 'Enter')
+        await render()
+        expect(hexInput().value).toBe('#ff0000')
+
+        await type('FF0000')
+        hexInput().dispatchEvent(new FocusEvent('blur'))
+        await render()
+        expect(hexInput().value).toBe('#ff0000')
+        expect(fixture.componentInstance.color()).toBe('#ff0000')
+    })
+
     it('should leave Escape and Enter elsewhere on the page alone', async () => {
         await type('00f')
         const page = fixture.nativeElement.querySelector('.page') as HTMLElement

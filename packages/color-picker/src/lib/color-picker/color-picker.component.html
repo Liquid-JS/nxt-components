@@ -325,11 +325,12 @@
             }
             @default {
             <div class="color-picker__input-field">
-                <input [attr.aria-label]="texts().hex"
+                <input #hexInput
+                    [attr.aria-label]="texts().hex"
                     nxtText
                     [value]="hexText"
-                    (blur)="onHexInput()"
-                    (keyup.enter)="onInputEnter($event)"
+                    (blur)="onHexCommit(hexInput)"
+                    (keyup.enter)="onInputEnter($event, hexInput)"
                     (newValue)="onHexInput($event)" />
                 <span class="color-picker__input-field-label">Hex</span>
             </div>
