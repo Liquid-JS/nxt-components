@@ -158,16 +158,15 @@ export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewChecked
         event.stopPropagation()
         event.preventDefault()
 
-        if (this.show && this.dialogDisplay == DialogDisplayEnum.popup) {
-            if (this.outputColor && this.callbacks) {
-                this.callbacks.colorSelected(this.outputColor)
-            }
+        if (this.outputColor && this.callbacks) {
+            this.callbacks.colorSelected(this.outputColor)
+        }
 
-            if (this.dialogDisplay == DialogDisplayEnum.popup) {
-                this.closeColorPicker()
-                if (returnFocus) {
-                    this.callbacks?.focusTrigger()
-                }
+        // An inline dialog is part of the page, so it stays open
+        if (this.dialogDisplay == DialogDisplayEnum.popup) {
+            this.closeColorPicker()
+            if (returnFocus) {
+                this.callbacks?.focusTrigger()
             }
         }
     }

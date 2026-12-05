@@ -217,7 +217,7 @@ describe('ColorPickerDirective by keyboard', () => {
 
 @Component({
     template: `<div class="page">
-    <div dialogDisplay="inline" [nxtColor]="color()" (nxtColorChange)="color.set($event)" (colorSelectCancel)="cancelled = cancelled + 1" outputFormat="hex" alphaChannel="disabled"></div>
+    <div dialogDisplay="inline" [okButton]="true" [cancelButton]="true" [nxtColor]="color()" (nxtColorChange)="color.set($event)" (colorSelect)="selected = $event" (colorSelectCancel)="cancelled = cancelled + 1" outputFormat="hex" alphaChannel="disabled"></div>
 </div>`,
     imports: [ColorPickerDirective],
     host: {
@@ -227,6 +227,7 @@ describe('ColorPickerDirective by keyboard', () => {
 class InlineKeyboardHostComponent {
     readonly color = signal('#ff0000')
     readonly keys = new Array<KeyboardEvent>()
+    selected?: string
     cancelled = 0
 }
 
@@ -244,6 +245,8 @@ describe('ColorPickerDirective inline by keyboard', () => {
         return event
     }
     const hexInput = () => fixture.nativeElement.querySelector('.color-picker__input-field input') as HTMLInputElement
+    const button = (text: string) => [...fixture.nativeElement.querySelectorAll('button')]
+        .find((el: HTMLButtonElement) => el.textContent?.trim() == text) as HTMLButtonElement
     const type = async (value: string) => {
         hexInput().value = value
         hexInput().dispatchEvent(new Event('input', { bubbles: true }))
@@ -285,25 +288,24 @@ describe('ColorPickerDirective inline by keyboard', () => {
         expect(fixture.componentInstance.cancelled).toBe(0)
     })
 
-    it('should still cancel with the Cancel button', async () => {
-        fixture.destroy()
-        TestBed.resetTestingModule()
-        TestBed.overrideComponent(InlineKeyboardHostComponent, {
-            set: {
-                template: '<div dialogDisplay="inline" [cancelButton]="true" [nxtColor]="color()" (nxtColorChange)="color.set($event)" (colorSelectCancel)="cancelled = cancelled + 1" outputFormat="hex" alphaChannel="disabled"></div>'
-            }
-        })
-        fixture = TestBed.createComponent(InlineKeyboardHostComponent)
-        await render()
+    it('should select the color with the OK button and stay open', async () => {
         await type('00f')
+        button('OK').click()
+        await render()
 
-        const cancel = [...fixture.nativeElement.querySelectorAll('button')]
-            .find((button: HTMLButtonElement) => button.textContent?.trim() == 'Cancel') as HTMLButtonElement
-        cancel.click()
+        expect(fixture.componentInstance.selected).toBe('#0000ff')
+        expect(fixture.componentInstance.color()).toBe('#0000ff')
+        expect(fixture.nativeElement.querySelector('.color-picker')).not.toBeNull()
+    })
+
+    it('should still cancel with the Cancel button', async () => {
+        await type('00f')
+        button('Cancel').click()
         await render()
 
         expect(fixture.componentInstance.color()).toBe('#ff0000')
         expect(fixture.componentInstance.cancelled).toBe(1)
+        expect(fixture.componentInstance.selected).toBeUndefined()
     })
 })
 
