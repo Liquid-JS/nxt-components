@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, it } from 'node:test'
 import { Architect, type Builder, type BuilderOutput } from '@angular-devkit/architect'
 import { TestingArchitectHost } from '@angular-devkit/architect/testing'
-import { schema } from '@angular-devkit/core'
+import { logging, schema } from '@angular-devkit/core'
 import sitemapBuilder from './builder.ts'
 
 const page = '<!DOCTYPE html><html><head><title>Page</title></head><body></body></html>'
@@ -31,12 +31,12 @@ describe('sitemap builder', () => {
         await writeFile(join(srcDirectory, route, 'index.html'), html)
     }
 
-    const run = async (options: Record<string, unknown> = {}) => {
+    const run = async (options: Record<string, unknown> = {}, logger?: logging.Logger) => {
         const builderRun = await architect.scheduleBuilder('nxt-sitemap:sitemap', {
             srcDirectory,
             baseUrl: 'https://example.com/',
             ...options
-        } as never)
+        } as never, { logger })
         const output: BuilderOutput = await builderRun.result
         await builderRun.stop()
         return output
@@ -110,6 +110,62 @@ describe('sitemap builder', () => {
         const output = await run({ exclude: ['/(/'] })
         assert.equal(output.success, false)
         assert.match(output.error ?? '', /regular expression/i)
+    })
+
+    const lastmods = async () => {
+        const xml = await readFile(join(srcDirectory, 'sitemap.xml'), 'utf8')
+        return Object.fromEntries(Array.from(xml.matchAll(/<url>(.*?)<\/url>/gs), ([, url]) => [
+            /<loc>([^<]*)<\/loc>/.exec(url)?.[1],
+            /<lastmod>([^<]*)<\/lastmod>/.exec(url)?.[1]
+        ]))
+    }
+
+    const dated = (head: string, body = '') => `<!DOCTYPE html><html><head><title>Page</title>${head}</head><body>${body}</body></html>`
+
+    it('should take each page\'s last modified date from its head', async () => {
+        await addPage('about', dated('<meta property="article:modified_time" content="2026-12-14">'))
+        await addPage('admin', dated('<meta content=\'2026-11-02T10:30:00+01:00\' property=\'og:updated_time\'>'))
+        await addPage('admin/users', dated('<meta property="og:updated_time" content="2026-01-01"><meta property=article:modified_time content=2026-03-04>'))
+
+        assert.equal((await run()).success, true)
+        assert.deepEqual(await lastmods(), {
+            'https://example.com/': undefined,
+            'https://example.com/about/': '2026-12-14T00:00:00.000Z',
+            'https://example.com/admin/': '2026-11-02T09:30:00.000Z',
+            'https://example.com/admin/users/': '2026-03-04T00:00:00.000Z',
+            'https://example.com/blog/draft-post/': undefined,
+            'https://example.com/blog/first-post/': undefined
+        })
+    })
+
+    it('should give lastMod to pages that state no date, and ignore dates outside the head', async () => {
+        await addPage('about', dated('<meta property="article:modified_time" content="2026-12-14">'))
+        await addPage('admin', dated('', '<meta property="article:modified_time" content="2020-01-01">'))
+
+        assert.equal((await run({ lastMod: '2026-06-01' })).success, true)
+        const dates = await lastmods()
+        assert.equal(dates['https://example.com/about/'], '2026-12-14T00:00:00.000Z')
+        assert.equal(dates['https://example.com/admin/'], '2026-06-01T00:00:00.000Z')
+        assert.equal(dates['https://example.com/'], '2026-06-01T00:00:00.000Z')
+    })
+
+    it('should use lastMod alone when told not to read the pages\' dates', async () => {
+        await addPage('about', dated('<meta property="article:modified_time" content="2026-12-14">'))
+
+        assert.equal((await run({ lastMod: '2026-06-01', pageLastMod: false })).success, true)
+        assert.equal((await lastmods())['https://example.com/about/'], '2026-06-01T00:00:00.000Z')
+    })
+
+    it('should warn about a page date that isn\'t a date, and leave it out', async () => {
+        await addPage('about', dated('<meta property="article:modified_time" content="yesterday">'))
+        const logger = new logging.Logger('test')
+        const warnings = new Array<string>()
+        logger.subscribe(entry => entry.level == 'warn' && warnings.push(entry.message))
+
+        assert.equal((await run({}, logger)).success, true)
+        assert.equal((await lastmods())['https://example.com/about/'], undefined)
+        assert.equal(warnings.length, 1)
+        assert.match(warnings[0], /"about".*"yesterday"/)
     })
 
     it('should leave out pages that redirect, unless told not to', async () => {

@@ -60,6 +60,23 @@ Pages that only redirect elsewhere are left out too: Angular prerenders a route 
 `<meta http-equiv="refresh">` to the target, and the sitemap leaves out every page whose refresh has a URL. Set
 `skipRedirects` to `false` to list them.
 
+### Last modified dates
+
+A page's `<lastmod>` is the date the page itself states in its head, in `<meta property="article:modified_time">`, or
+else `<meta property="og:updated_time">`:
+
+```html
+<meta property="article:modified_time" content="2026-12-14T10:48:03+01:00">
+```
+
+The page knows when its content last changed; the build doesn't, as its files are written anew on every build. So the
+builder never looks at file times, and an app sets the tag from wherever its content's date lives, such as the CMS
+entry, or the last commit that changed the source.
+
+Pages that state no date get `lastMod`, if set (an ISO date or datetime, or `today`), and otherwise no `<lastmod>`,
+which is better than a date that isn't true. A stated date that isn't a date is reported as a warning and treated as
+none. Set `pageLastMod` to `false` to give every page `lastMod` instead.
+
 ### Generating the sitemap
 
 ```sh

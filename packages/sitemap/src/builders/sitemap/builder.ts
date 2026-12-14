@@ -82,6 +82,42 @@ function isRedirect(html: string) {
 }
 
 /**
+ * The attributes of each `<meta>` tag in the page's head, names in lower case
+ *
+ * @internal
+ */
+function headMetaTags(html: string) {
+    const end = html.search(/<\/head\s*>|<body\b/i)
+    const head = end == -1 ? html : html.substring(0, end)
+    return Array.from(head.matchAll(/<meta\b([^>]*)>/gi), ([, attrs]) => new Map(
+        Array.from(attrs.matchAll(/([^\s"'=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g),
+            ([, name, dq, sq, bare]) => [name.toLowerCase(), dq ?? sq ?? bare ?? ''] as const)
+    ))
+}
+
+/**
+ * Properties a page states its last modified date in, in order of preference
+ *
+ * @internal
+ */
+const pageDateProperties = ['article:modified_time', 'og:updated_time']
+
+/**
+ * The last modified date the page states in its head, as the text it gives; undefined when it states none
+ *
+ * @internal
+ */
+function pageLastMod(html: string) {
+    const tags = headMetaTags(html)
+    for (const property of pageDateProperties) {
+        const tag = tags.find(t => t.get('property')?.toLowerCase() == property && t.get('content')?.trim())
+        if (tag)
+            return tag.get('content')?.trim()
+    }
+    return undefined
+}
+
+/**
  * Angular builder for generating sitemap from prerendered routes
  */
 const sitemapBuilder: Builder<SitemapBuilderOptions & JsonObject> = createBuilder(async (options: SitemapBuilderOptions, context: BuilderContext): Promise<BuilderOutput> => {
@@ -109,20 +145,25 @@ const sitemapBuilder: Builder<SitemapBuilderOptions & JsonObject> = createBuilde
         }
 
         const excluded = routeMatcher(options.exclude ?? [])
-        const files = new Array<string>()
+        const files = new Array<{ file: string, lastmod?: Date }>()
         for (const file of found) {
             if (excluded(file))
                 continue
-            if ((options.skipRedirects ?? true) && isRedirect(await readFile(join(srcDirectory, file, 'index.html'), 'utf8')))
+            const html = await readFile(join(srcDirectory, file, 'index.html'), 'utf8')
+            if ((options.skipRedirects ?? true) && isRedirect(html))
                 continue
-            files.push(file)
+            const stated = (options.pageLastMod ?? true) ? pageLastMod(html) : undefined
+            const date = stated === undefined ? undefined : new Date(stated)
+            if (date && isNaN(date.getTime()))
+                context.logger.warn(`Route "${file}" states its last modified date as "${stated}", which isn't a date; ${lastmod ? 'using lastMod' : 'leaving it out'}.`)
+            files.push({ file, lastmod: date && !isNaN(date.getTime()) ? date : lastmod })
         }
 
         const sitemap = new SitemapStream({ hostname: options.baseUrl })
         const target = createWriteStream(targetFile)
         const promise = streamToPromise(sitemap.pipe(target))
 
-        files.forEach(file => {
+        files.forEach(({ file, lastmod: date }) => {
             let pathname = path + file
             if (!options.trailingSlash && pathname.endsWith('/'))
                 pathname = pathname.substring(0, pathname.length - 1)
@@ -133,7 +174,7 @@ const sitemapBuilder: Builder<SitemapBuilderOptions & JsonObject> = createBuilde
                 url: pathname,
                 changefreq,
                 priority,
-                lastmod
+                lastmod: date
             })
         })
         sitemap.end()

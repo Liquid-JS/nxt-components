@@ -18,7 +18,7 @@ export interface SitemapBuilderOptions {
    */
   baseUrl: string;
   /**
-   * Either ISO date, datetime, or a string 'today'; last modified date of the pages
+   * Either ISO date, datetime, or a string 'today'; last modified date of the pages that don't give their own (see `pageLastMod`)
    */
   lastMod?: (
     | {
@@ -27,6 +27,10 @@ export interface SitemapBuilderOptions {
     | "today"
   ) &
     string;
+  /**
+   * Take a page's last modified date from its own head, `<meta property="article:modified_time">` or else `<meta property="og:updated_time">`, ahead of `lastMod`; the build's files and times never count
+   */
+  pageLastMod?: boolean;
   /**
    * Change frequency, how often the content is expected to change
    */

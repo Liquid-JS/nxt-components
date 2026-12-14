@@ -28,7 +28,12 @@
                     ]
                 }
             ],
-            "description": "Either ISO date, datetime, or a string 'today'; last modified date of the pages"
+            "description": "Either ISO date, datetime, or a string 'today'; last modified date of the pages that don't give their own (see `pageLastMod`)"
+        },
+        "pageLastMod": {
+            "type": "boolean",
+            "default": true,
+            "description": "Take a page's last modified date from its own head, `<meta property=\"article:modified_time\">` or else `<meta property=\"og:updated_time\">`, ahead of `lastMod`; the build's files and times never count"
         },
         "changeFreq": {
             "type": "string",
