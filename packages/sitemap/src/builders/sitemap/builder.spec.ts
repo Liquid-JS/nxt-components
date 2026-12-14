@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, it } from 'node:test'
 import { Architect, type Builder, type BuilderOutput } from '@angular-devkit/architect'
-import { TestingArchitectHost } from '@angular-devkit/architect/testing/index.js'
+import { TestingArchitectHost } from '@angular-devkit/architect/testing'
 import { schema } from '@angular-devkit/core'
 import sitemapBuilder from './builder.ts'
 
