@@ -1,0 +1,9 @@
+import"./main-GPK6NSM3.js";var r=`<input class="form-control"
+    aria-label="Color"
+    [value]="color"
+    [style.background]="color"
+    [style.color]="picker.textColorMode('#fff') == 'light' ? '#f8f9fa': '#212529'"
+    #picker="nxtColorPicker"
+    position="bottom"
+    [(nxtColor)]="color" />
+`;export{r as default};
