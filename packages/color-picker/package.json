@@ -39,5 +39,8 @@
         "@angular/core": "^22.0.0",
         "@angular/forms": "^22.0.0",
         "@angular/localize": "^22.0.0"
+    },
+    "exports": {
+        ".": "./src/public-api.ts"
     }
 }

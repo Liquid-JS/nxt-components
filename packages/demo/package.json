@@ -36,6 +36,13 @@
         "i18n-iso-countries": "^7.14.0",
         "jquery": "^4.1.0",
         "ngx-bootstrap": "^22.0.0",
+        "nxt-color-picker": "workspace:*",
+        "nxt-dropzone-wrapper": "workspace:*",
+        "nxt-flags": "workspace:*",
+        "nxt-highlightjs": "workspace:*",
+        "nxt-json-view": "workspace:*",
+        "nxt-pick-datetime": "workspace:*",
+        "nxt-sortablejs": "workspace:*",
         "rxjs": "^7.8.2",
         "sass": "^1.108.2",
         "sortablejs": "^1.15.7"

@@ -85,7 +85,6 @@
         "karma-coverage": "^2.2.1",
         "karma-jasmine": "^5.1.0",
         "karma-jasmine-html-reporter": "^2.3.0",
-        "ng-packagr": "^22.3.0",
         "npm-check-updates": "^23.1.1",
         "postcss": "^8.5.34",
         "puppeteer": "^26.0.0",

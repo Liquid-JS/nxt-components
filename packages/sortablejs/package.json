@@ -37,6 +37,9 @@
         "@angular/core": "^22.0.0",
         "sortablejs": ">=1.15.0"
     },
+    "exports": {
+        ".": "./src/public-api.ts"
+    },
     "devDependencies": {
         "@types/sortablejs": "^1.15.9"
     }

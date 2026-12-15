@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { SortablejsDirective } from 'nxt-sortablejs'
+import { SortablejsDirective } from './sortablejs.directive'
 
 describe('SortablejsDirective', () => {
     @Component({

@@ -164,16 +164,17 @@
             "prefix": "nxt",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "packages/dropzone-wrapper/ng-package.json"
+                        "outputPath": "dist/dropzone-wrapper",
+                        "tsConfig": "packages/dropzone-wrapper/tsconfig.lib.json"
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/dropzone-wrapper/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/dropzone-wrapper/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -206,16 +207,24 @@
             "prefix": "nxt",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "packages/flags/ng-package.json"
+                        "outputPath": "dist/flags",
+                        "tsConfig": "packages/flags/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "*.svg",
+                                "input": "packages/flags/assets/flags",
+                                "output": "assets/flags"
+                            }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/flags/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/flags/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -248,16 +257,17 @@
             "prefix": "nxt",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "packages/highlightjs/ng-package.json"
+                        "outputPath": "dist/highlightjs",
+                        "tsConfig": "packages/highlightjs/tsconfig.lib.json"
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/highlightjs/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/highlightjs/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -290,16 +300,17 @@
             "prefix": "nxt",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "packages/json-view/ng-package.json"
+                        "outputPath": "dist/json-view",
+                        "tsConfig": "packages/json-view/tsconfig.lib.json"
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/json-view/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/json-view/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -332,16 +343,24 @@
             "prefix": "nxt",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "packages/pick-datetime/ng-package.json"
+                        "outputPath": "dist/pick-datetime",
+                        "tsConfig": "packages/pick-datetime/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "picker.scss",
+                                "input": "packages/pick-datetime/assets",
+                                "output": "assets"
+                            }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/pick-datetime/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/pick-datetime/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -376,16 +395,17 @@
             "prefix": "nxt",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "packages/sortablejs/ng-package.json"
+                        "outputPath": "dist/sortablejs",
+                        "tsConfig": "packages/sortablejs/tsconfig.lib.json"
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/sortablejs/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/sortablejs/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -418,16 +438,17 @@
             "prefix": "nxt",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "packages/color-picker/ng-package.json"
+                        "outputPath": "dist/color-picker",
+                        "tsConfig": "packages/color-picker/tsconfig.lib.json"
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/color-picker/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/color-picker/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"

@@ -45,6 +45,9 @@
         "rxjs": "^7.8.2"
     },
     "exports": {
+        ".": "./src/public-api.ts",
+        "./moment-adapter": "./moment-adapter/src/public-api.ts",
+        "./native-adapter": "./native-adapter/src/public-api.ts",
         "./assets/picker.scss": {
             "default": "./assets/picker.scss"
         }
