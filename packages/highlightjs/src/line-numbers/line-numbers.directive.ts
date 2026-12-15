@@ -39,7 +39,12 @@ export class HighlightLineNumbersDirective {
                         startFrom: this.startFrom(),
                         singleLine: this.singleLine()
                     })
-                    this.nativeElement.innerHTML = code
+                    // The same table, e.g. as the server rendered it, stays, so it isn't painted again
+                    const template = this.nativeElement.ownerDocument.createElement('template')
+                    template.innerHTML = code
+                    if (template.innerHTML !== this.nativeElement.innerHTML) {
+                        this.nativeElement.innerHTML = code
+                    }
                 }
                 // If lines count is 1, the line numbers library will not add numbers
                 if (this.nativeElement.firstElementChild?.tagName.toUpperCase() === 'TABLE') {

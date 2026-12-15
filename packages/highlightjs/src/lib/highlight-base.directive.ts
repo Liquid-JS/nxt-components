@@ -36,24 +36,41 @@ export abstract class HighlightBase {
      */
     abstract readonly highlighted: OutputEmitterRef<HighlightResult | AutoHighlightResult | undefined>
 
+    /**
+     * The code the element shows highlighted, e.g. as the server rendered it
+     */
+    private shown?: string
+
     constructor() {
+        // Code the server highlighted is there as the page hydrates, line numbers and all; it's kept, rather than
+        // written again, so the page doesn't paint it twice. Line numbers' text has no line breaks, so the text is
+        // compared without white space.
+        if (this.nativeElement.childElementCount) {
+            this.shown = this.nativeElement.textContent ?? undefined
+        }
+
         effect(() => {
             const code = this.code()
             if (!code) {
                 this.setTextContent('')
                 return
             }
+            if (this.shown !== undefined && this.shown !== code) {
+                this.shown = withoutSpace(this.shown) === withoutSpace(code) ? code : undefined
+            }
             if (!this.hljs.hljs()) {
-                // Until Highlight.js loads, the code shows as text; code that's already there, e.g. highlighted on the
-                // server, stays as it is, so a hydrated page keeps its highlighting.
-                if (this.nativeElement.textContent !== code) {
+                // Until Highlight.js loads, the code shows as text, unless it's already there highlighted
+                if (this.shown !== code && this.nativeElement.textContent !== code) {
                     this.setTextContent(code)
                 }
                 return
             }
             const res = this.highlightElement(code)
             if (res) {
-                this.setInnerHTML(res.value)
+                if (this.shown !== code) {
+                    this.setInnerHTML(res.value)
+                }
+                this.shown = code
                 this.highlightResult.set(res)
                 // Forward highlight response to the highlighted output
                 this.highlighted.emit(res)
@@ -71,6 +88,7 @@ export abstract class HighlightBase {
     protected abstract highlightElement(code: string): HighlightResult | AutoHighlightResult | undefined
 
     private setTextContent(content: string): void {
+        this.shown = undefined
         this.nativeElement.textContent = content
     }
 
@@ -79,4 +97,11 @@ export abstract class HighlightBase {
             this.sanitizer.sanitize(SecurityContext.HTML, content || null) || ''
         ) as any
     }
+}
+
+/**
+ * @internal
+ */
+function withoutSpace(text: string) {
+    return text.replace(/\s+/g, '')
 }
