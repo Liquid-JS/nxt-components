@@ -28,7 +28,7 @@ svg.github {
     display: grid;
     overflow: hidden;
     height: 100vh;
-    transition: all 0.3s ease-in-out;
+    transition: height 0.3s ease-in-out;
 
     &.collapse {
         overflow: hidden;
@@ -112,9 +112,9 @@ svg.github {
         overflow: hidden;
     }
 
+    // The animation alone opens it: rows set under it would transition again once it ends
     &.expand {
         animation: expand 0.3s ease-in-out;
-        grid-template-rows: 0fr;
     }
 
     &.collapse {
@@ -139,5 +139,16 @@ svg.github {
 
     to {
         grid-template-rows: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .expand-collapse {
+        transition: none;
+    }
+
+    .expand-collapse.expand {
+        animation: none;
     }
 }
