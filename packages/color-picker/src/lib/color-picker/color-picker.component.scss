@@ -260,10 +260,13 @@ $light: #dadada;
         }
     }
 
+    // Each arrow is a target as large as a finger needs, reaching past the field above and below; the triangles stay
+    // close together beside the field.
     .color-picker__input-type {
         width: 1.5 * $baseSize;
-        height: 1.5 * $baseSize;
-        margin-top: math.div($baseSize, 4);
+        height: 3 * $baseSize;
+        margin-top: math.div($baseSize, 4) - 0.75 * $baseSize;
+        margin-bottom: -0.75 * $baseSize;
         display: flex;
         flex-wrap: wrap;
 
@@ -276,6 +279,8 @@ $light: #dadada;
             flex: 100% 1 1;
             width: 100%;
             height: 50%;
+            box-sizing: border-box;
+            padding-top: 0.75 * $baseSize;
 
             &:before {
                 content: "";
@@ -284,8 +289,13 @@ $light: #dadada;
                 border-color: transparent transparent var(--nxt-color-picker-arrow-color, #333);
             }
 
-            & + .color-picker__input-type-arrow:before {
-                transform: rotate(180deg);
+            & + .color-picker__input-type-arrow {
+                padding-top: 0;
+                padding-bottom: 0.75 * $baseSize;
+
+                &:before {
+                    transform: rotate(180deg);
+                }
             }
         }
     }
