@@ -83,8 +83,7 @@
                         "loader": {
                             ".html": "text",
                             ".scss": "text",
-                            ".png": "file",
-                            ".txt": "file"
+                            ".png": "file"
                         },
                         "scripts": [],
                         "serviceWorker": "packages/demo/ngsw-config.json",

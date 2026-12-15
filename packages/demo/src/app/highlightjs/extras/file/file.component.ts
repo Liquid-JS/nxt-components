@@ -1,7 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { HighlightDirective } from 'nxt-highlightjs'
 import { fileResource } from 'nxt-highlightjs/extras'
-import filePath from './file.txt'
 
 @Component({
     selector: 'app-file',
@@ -14,6 +13,7 @@ import filePath from './file.txt'
 })
 export class FileComponent {
 
-    readonly file = fileResource(filePath, { formatUrl: true })
+    // A file the app serves, at a path relative to the base href
+    readonly file = fileResource('assets/highlightjs/sample.component.ts.txt')
 
 }
