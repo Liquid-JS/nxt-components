@@ -32,7 +32,8 @@
         "pages:publish": "yarn pages && ngh --dir docs",
         "scripts:add404": "ts-node scripts/add-404.ts",
         "scripts:min-version": "ts-node scripts/min-version.ts",
-        "release": "lerna version --sync-workspace-lock"
+        "release": "lerna version --sync-workspace-lock",
+        "publish": "yarn build && node scripts/publish.ts"
     },
     "dependencies": {
         "@angular/cdk": "^22.3.3",
