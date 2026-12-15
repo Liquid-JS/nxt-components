@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.4.0](https://github.com/Liquid-JS/nxt-components/compare/v22.3.0...v22.4.0) (2026-12-15)
+
+### Bug Fixes
+
+* **color-picker:** make a text field that opens the dialog a combobox, and point it at the dialog ([099bfc8](https://github.com/Liquid-JS/nxt-components/commit/099bfc8e4ecd0be11280bc956a89f8c8af8b5434))
+* **color-picker:** make each format arrow a 24px target, without moving the triangles ([ea92cbb](https://github.com/Liquid-JS/nxt-components/commit/ea92cbb9d703258f4d3d94f0f2f6f4fd3d97dfff))
+* **highlightjs:** keep the code the server highlighted as the page hydrates ([5a910b3](https://github.com/Liquid-JS/nxt-components/commit/5a910b39a4df2dd5479dd0d190e071c7a395761d))
+* **highlightjs:** load a file's path from the base href, so the page hydrates with the server's copy ([57b2705](https://github.com/Liquid-JS/nxt-components/commit/57b2705c23f6b3dad9ac9a560ae6e18ce4f73db6))
+* **json-view:** open and close an item like a button, and leave a value as text ([0ceb77e](https://github.com/Liquid-JS/nxt-components/commit/0ceb77ee99089e99d6198fcfd2fb0d7a7a332d49))
+* **sitemap:** declare ng-add's return type, so its typings name the schematics package's Rule ([485af86](https://github.com/Liquid-JS/nxt-components/commit/485af86b27f9c58071eaa6cb28c1f519309794c5))
+
+### Features
+
+* **sitemap:** take each page's last modified date from its own head ([671f82f](https://github.com/Liquid-JS/nxt-components/commit/671f82f475dd7957fdad3e2482664ccb0d393df9))
+
+### Performance Improvements
+
+* import the files that declare what the secondary entry points use, not the main entry ([1b190ba](https://github.com/Liquid-JS/nxt-components/commit/1b190ba441b07a5e7083ea4d687aa0725f4202d6))
+
 # [22.3.0](https://github.com/Liquid-JS/nxt-components/compare/v22.2.1...v22.3.0) (2026-12-05)
 
 ### Bug Fixes

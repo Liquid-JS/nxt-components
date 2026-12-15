@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.4.0](https://github.com/Liquid-JS/nxt-components/compare/v22.3.0...v22.4.0) (2026-12-15)
+
+### Bug Fixes
+
+* **highlightjs:** keep the code the server highlighted as the page hydrates ([5a910b3](https://github.com/Liquid-JS/nxt-components/commit/5a910b39a4df2dd5479dd0d190e071c7a395761d))
+* **highlightjs:** load a file's path from the base href, so the page hydrates with the server's copy ([57b2705](https://github.com/Liquid-JS/nxt-components/commit/57b2705c23f6b3dad9ac9a560ae6e18ce4f73db6))
+
+### Performance Improvements
+
+* import the files that declare what the secondary entry points use, not the main entry ([1b190ba](https://github.com/Liquid-JS/nxt-components/commit/1b190ba441b07a5e7083ea4d687aa0725f4202d6))
+
 # [22.1.0](https://github.com/Liquid-JS/nxt-components/compare/v22.0.0...v22.1.0) (2026-11-08)
 
 ### Features

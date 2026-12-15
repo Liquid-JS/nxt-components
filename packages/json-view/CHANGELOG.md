@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.4.0](https://github.com/Liquid-JS/nxt-components/compare/v22.3.0...v22.4.0) (2026-12-15)
+
+### Bug Fixes
+
+* **json-view:** open and close an item like a button, and leave a value as text ([0ceb77e](https://github.com/Liquid-JS/nxt-components/commit/0ceb77ee99089e99d6198fcfd2fb0d7a7a332d49))
+
 # [22.1.0](https://github.com/Liquid-JS/nxt-components/compare/v22.0.0...v22.1.0) (2026-11-08)
 
 **Note:** Version bump only for package nxt-json-view

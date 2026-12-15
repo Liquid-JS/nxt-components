@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.4.0](https://github.com/Liquid-JS/nxt-components/compare/v22.3.0...v22.4.0) (2026-12-15)
+
+### Bug Fixes
+
+* **color-picker:** make a text field that opens the dialog a combobox, and point it at the dialog ([099bfc8](https://github.com/Liquid-JS/nxt-components/commit/099bfc8e4ecd0be11280bc956a89f8c8af8b5434))
+* **color-picker:** make each format arrow a 24px target, without moving the triangles ([ea92cbb](https://github.com/Liquid-JS/nxt-components/commit/ea92cbb9d703258f4d3d94f0f2f6f4fd3d97dfff))
+
 # [22.3.0](https://github.com/Liquid-JS/nxt-components/compare/v22.2.1...v22.3.0) (2026-12-05)
 
 ### Bug Fixes

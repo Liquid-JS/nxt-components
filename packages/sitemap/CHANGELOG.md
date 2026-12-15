@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.4.0](https://github.com/Liquid-JS/nxt-components/compare/v22.3.0...v22.4.0) (2026-12-15)
+
+### Bug Fixes
+
+* **sitemap:** declare ng-add's return type, so its typings name the schematics package's Rule ([485af86](https://github.com/Liquid-JS/nxt-components/commit/485af86b27f9c58071eaa6cb28c1f519309794c5))
+
+### Features
+
+* **sitemap:** take each page's last modified date from its own head ([671f82f](https://github.com/Liquid-JS/nxt-components/commit/671f82f475dd7957fdad3e2482664ccb0d393df9))
+
 # [22.3.0](https://github.com/Liquid-JS/nxt-components/compare/v22.2.1...v22.3.0) (2026-12-05)
 
 ### Bug Fixes

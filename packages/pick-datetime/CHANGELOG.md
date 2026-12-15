@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.4.0](https://github.com/Liquid-JS/nxt-components/compare/v22.3.0...v22.4.0) (2026-12-15)
+
+### Performance Improvements
+
+* import the files that declare what the secondary entry points use, not the main entry ([1b190ba](https://github.com/Liquid-JS/nxt-components/commit/1b190ba441b07a5e7083ea4d687aa0725f4202d6))
+
 # [22.1.0](https://github.com/Liquid-JS/nxt-components/compare/v22.0.0...v22.1.0) (2026-11-08)
 
 **Note:** Version bump only for package nxt-pick-datetime
