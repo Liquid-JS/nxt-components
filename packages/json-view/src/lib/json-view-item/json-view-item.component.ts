@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common'
 import { Component, computed, effect, inject, input, model, OnDestroy, OnInit, signal, ViewEncapsulation } from '@angular/core'
 import { ExpanderService } from '../expander/expander.service'
 import { LevelLabels } from '../utils/interfaces'
@@ -8,7 +9,8 @@ import { isArray, isBoolean, isNumber, isObject, isString, isUndefined } from '.
     selector: 'nxt-json-view-item',
     templateUrl: './json-view-item.component.html',
     styleUrls: ['./json-view-item.component.scss'],
-    encapsulation: ViewEncapsulation.Emulated
+    encapsulation: ViewEncapsulation.Emulated,
+    imports: [NgTemplateOutlet]
 
 })
 export class JsonViewItemComponent implements OnInit, OnDestroy {

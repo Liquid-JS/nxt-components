@@ -1,7 +1,20 @@
 <div class="json-view">
-    <a (click)="toggle()"
+    <!-- An item with children opens and closes them like a button; a value is just text -->
+    @if (hasChildren()) {
+    <a role="button"
         tabindex="0"
-        (keydown.space)="toggle()">
+        [attr.aria-expanded]="isOpen()"
+        (click)="toggle()"
+        (keydown.enter)="toggle()"
+        (keydown.space)="$event.preventDefault(); toggle()">
+        <ng-container *ngTemplateOutlet="item" />
+    </a>
+    } @else {
+    <a>
+        <ng-container *ngTemplateOutlet="item" />
+    </a>
+    }
+    <ng-template #item>
         <span class="toggler"
             [class]="{'collapse': isOpen(), 'expand': !isOpen()}"
             [style.visibility]="hasChildren()?'visible':'hidden'"></span>
@@ -24,7 +37,7 @@
             <span [class]="valueType()">{{ value() }}</span>
             }
         </span>
-    </a>
+    </ng-template>
     @if (hasChildren() && isOpen()) {
     <div class="children">
         @for (_key of childrenKeys(); track _key) {
