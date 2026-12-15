@@ -7,7 +7,9 @@ import {
     input,
     numberAttribute
 } from '@angular/core'
-import { HighlightBase, HighlightJS, NXT_HIGHLIGHT_OPTIONS } from 'nxt-highlightjs'
+import { HighlightBase } from '../../src/lib/highlight-base.directive'
+import { NXT_HIGHLIGHT_OPTIONS } from '../../src/lib/highlight.model'
+import { HighlightJS } from '../../src/lib/highlight.service'
 
 @Directive({
     selector: '[nxtHighlight][lineNumbers], [nxtHighlightAuto][lineNumbers]'

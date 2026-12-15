@@ -1,6 +1,6 @@
 import { Injectable, resource } from '@angular/core'
 import hljs, { type HLJSApi } from 'highlight.js'
-import { activateLineNumbers } from 'nxt-highlightjs/line-numbers'
+import { activateLineNumbers } from '../line-numbers/src/line-numbers-lib'
 
 export async function afterTimeout(timeout: number): Promise<void> {
     // Use await with a setTimeout promise

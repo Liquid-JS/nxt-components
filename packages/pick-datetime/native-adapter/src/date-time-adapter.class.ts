@@ -1,6 +1,6 @@
 import { Platform } from '@angular/cdk/platform'
 import { inject, Injectable, LOCALE_ID } from '@angular/core'
-import { DateTimeAdapter } from 'nxt-pick-datetime'
+import { DateTimeAdapter } from '../../src/lib/class/date-time-adapter.class'
 
 /**
  * The default month names to use if Intl API is not available.

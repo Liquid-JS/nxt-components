@@ -1,4 +1,4 @@
-import { DateTimeFormats } from 'nxt-pick-datetime'
+import { DateTimeFormats } from '../../src/lib/class/date-time-format.class'
 
 /**
  * @internal

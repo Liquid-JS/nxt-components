@@ -1,4 +1,4 @@
-import { LineNumbersOptions } from 'nxt-highlightjs'
+import { LineNumbersOptions } from '../../src/lib/highlight.model'
 
 export function activateLineNumbers(document: Document) {
     const TABLE_NAME = 'hljs-ln'

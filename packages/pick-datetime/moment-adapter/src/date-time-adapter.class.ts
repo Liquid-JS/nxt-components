@@ -1,6 +1,6 @@
 import { inject, Injectable, InjectionToken, LOCALE_ID } from '@angular/core'
 import moment, { Moment } from 'moment'
-import { DateTimeAdapter } from 'nxt-pick-datetime'
+import { DateTimeAdapter } from '../../src/lib/class/date-time-adapter.class'
 
 /** Configurable options for {@see MomentDateAdapter} */
 export interface MomentDateTimeAdapterOptions {
