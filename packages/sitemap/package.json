@@ -24,7 +24,7 @@
     "schematics": "./collection.json",
     "scripts": {
         "watch": "yarn build --watch",
-        "build": "rollup -c rollup.config.ts --configPlugin \"@rollup/plugin-typescript={tsconfig:'tsconfig.spec.json'}\"",
+        "build": "rollup -c rollup.config.ts --configPlugin \"@rollup/plugin-typescript={tsconfig:'tsconfig.spec.json',sourceMap:false}\"",
         "lint": "npx eslint .",
         "test": "node --test \"src/**/*.spec.ts\"",
         "lint:fix": "yarn lint --fix",
