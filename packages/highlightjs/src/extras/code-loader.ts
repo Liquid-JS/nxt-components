@@ -16,8 +16,8 @@ export class CodeLoader {
     private readonly pendingTasks = inject(PendingTasks)
 
     fetchFile(url: string, options: any): Observable<any> {
-        // Check if URL is valid
-        if (isUrl(url)) {
+        // A URL, or a path the file location resolved
+        if (url) {
             return this.http.get(url, options).pipe(
                 obs => new Observable(sub => {
                     const done = this.pendingTasks.add()
