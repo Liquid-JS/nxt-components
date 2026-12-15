@@ -5,6 +5,7 @@
             for="language">Language</label>
         <select [(ngModel)]="language"
             class="form-select"
+            id="language"
             name="language">
             @for (i of languages; track i) {
             <option [value]="i[1]">{{ i[0] }}</option>
@@ -17,6 +18,7 @@
             for="theme">Theme</label>
         <select [(ngModel)]="theme"
             class="form-select"
+            id="theme"
             name="theme">
             @for (i of themes; track i) {
             <option [value]="i">{{ i }}</option>

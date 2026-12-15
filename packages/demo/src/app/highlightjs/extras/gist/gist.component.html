@@ -16,6 +16,7 @@
 <select [ngModel]="selectedFile()"
     (ngModelChange)="selectedFile.set($event)"
     class="form-select"
+    id="gist"
     name="gist">
     @for (file of gist.value()?.files | keyvalue; track file.key) {
     <option [value]="file.key">{{ file.value.filename }}</option>

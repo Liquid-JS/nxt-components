@@ -1,6 +1,5 @@
 import { NgComponentOutlet } from '@angular/common'
-import { Component, Injector, Type, ViewEncapsulation, computed, input } from '@angular/core'
-import { TabsModule } from 'ngx-bootstrap/tabs'
+import { Component, Injector, Type, ViewEncapsulation, computed, input, linkedSignal } from '@angular/core'
 import { HighlightAutoDirective } from 'nxt-highlightjs'
 import { HighlightLineNumbersDirective } from 'nxt-highlightjs/line-numbers'
 
@@ -60,10 +59,11 @@ export function resolveTempaltes(cfg: LoaderConfig, prefix: string) {
     ) as ExampleConfig
 }
 
+let nextId = 0
+
 @Component({
     selector: 'app-example',
     imports: [
-        TabsModule,
         HighlightAutoDirective,
         HighlightLineNumbersDirective,
         NgComponentOutlet
@@ -119,5 +119,42 @@ export class ExampleComponent {
             })
         return sources.length ? sources : undefined
     })
+
+    /** Tabs' and panels' ids start with it */
+    protected readonly id = `example-${nextId++}`
+
+    /** The preview, when it's a tab, then a tab for each source file */
+    protected readonly tabs = computed(() => {
+        const tabs = new Array<{ key: string, label: string, source?: SourceDef }>()
+        if (this.asTab() && this.config()?.component)
+            tabs.push({ key: 'preview', label: 'Preview' })
+        for (const source of this.sources() ?? [])
+            tabs.push({ key: source.key, label: source.tab, source })
+        return tabs
+    })
+
+    /** The tab shown, the first one for each example */
+    protected readonly selected = linkedSignal({
+        source: this.config,
+        computation: () => 0
+    })
+
+    /** Arrow keys, Home and End move to another tab and show it, as in the tabs pattern */
+    protected onTabKeydown(event: KeyboardEvent) {
+        const count = this.tabs().length
+        const current = this.selected()
+        const next = {
+            ArrowRight: (current + 1) % count,
+            ArrowLeft: (current - 1 + count) % count,
+            Home: 0,
+            End: count - 1
+        }[event.key]
+        if (next === undefined)
+            return
+        event.preventDefault()
+        this.selected.set(next)
+        const tablist = (event.currentTarget as HTMLElement).closest('[role="tablist"]')
+        tablist?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus()
+    }
 
 }

@@ -28,23 +28,46 @@
     @if (sources(); as src) {
     <div class="example__source">
         @if (src.length > 1 || (asTab() && cfg.component)) {
-        <tabset>
-            @if (asTab() && cfg.component) {
-            <tab heading="Preview"
-                class="example-tab-preview">
-                <ng-container [ngComponentOutlet]="cfg.component"
-                    [ngComponentOutletInjector]="injector()" />
-            </tab>
+        <ul class="nav nav-tabs"
+            role="tablist"
+            [attr.aria-label]="cfg.name">
+            @for (tab of tabs(); track tab.key; let i = $index) {
+            <li class="nav-item"
+                role="presentation">
+                <button class="nav-link"
+                    type="button"
+                    role="tab"
+                    [id]="id + '-tab-' + i"
+                    [attr.aria-controls]="id + '-panel-' + i"
+                    [attr.aria-selected]="selected() === i"
+                    [class.active]="selected() === i"
+                    [tabIndex]="selected() === i ? 0 : -1"
+                    (click)="selected.set(i)"
+                    (keydown)="onTabKeydown($event)">{{ tab.label }}</button>
+            </li>
             }
-            @for (source of src; track source.key) {
-            <tab [heading]="source.tab"
-                class="example-tab-content">
+        </ul>
+        <div class="tab-content">
+            @for (tab of tabs(); track tab.key; let i = $index) {
+            <div role="tabpanel"
+                class="tab-pane"
+                [class.active]="selected() === i"
+                [class.example-tab-preview]="!tab.source"
+                [class.example-tab-content]="tab.source"
+                [id]="id + '-panel-' + i"
+                [attr.aria-labelledby]="id + '-tab-' + i"
+                [hidden]="selected() !== i">
+                @if (tab.source; as source) {
                 <pre><code [nxtHighlightAuto]="source.code"
                     [languages]="[source.language]"
                   lineNumbers></code></pre>
-            </tab>
+                } @else {
+                <ng-container [ngComponentOutlet]="cfg.component ?? null"
+                    [ngComponentOutletInjector]="injector()" />
+                }
+            </div>
             }
-        </tabset>
+        </div>
         } @else if (src[0]; as source) {
         <div class="example-tab-content example-tab-content--single">
             <pre><code [nxtHighlightAuto]="source.code"

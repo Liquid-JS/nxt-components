@@ -1,4 +1,5 @@
 <input class="form-control"
+    aria-label="Color as RGBA"
     [value]="color1"
     [style.background]="color1"
     [style.color]="picker1.textColorMode('#fff') == 'light' ? '#f8f9fa': '#212529'"
@@ -7,6 +8,7 @@
     [(nxtColor)]="color1" />
 <br>
 <input class="form-control"
+    aria-label="Color as HSLA"
     [value]="color2"
     [style.background]="color2"
     [style.color]="picker2.textColorMode('#fff') == 'light' ? '#f8f9fa': '#212529'"

@@ -1,8 +1,9 @@
 <ul class="list-group"
     [nxtSortablejs]="citiesControls">
-    @for (city of citiesControls.controls; track city) {
+    @for (city of citiesControls.controls; track city; let i = $index) {
     <li class="list-group-item">
         <input class="form-control"
+            [attr.aria-label]="'City ' + (i + 1)"
             [formControl]="city">
     </li>
     }

@@ -1,5 +1,6 @@
 <div class="input-group">
     <input class="form-control"
+        aria-label="Date and time"
         [(ngModel)]="date"
         placeholder="Date and time"
         [nxtDateTime]="picker">
@@ -7,6 +8,7 @@
         pickerMode="dialog" />
     <button class="btn btn-outline-secondary"
         type="button"
+        aria-label="Open the calendar"
         [nxtDateTimeTrigger]="picker"
         [dialogOrigin]="true">
         <svg viewBox="0 0 16 16">
