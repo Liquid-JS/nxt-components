@@ -12,7 +12,6 @@ import { ColorPickerComponent } from './color-picker/color-picker.component'
     selector: '[nxtColor]',
     exportAs: 'nxtColorPicker',
     host: {
-        'aria-haspopup': 'dialog',
         '(keydown)': 'handleKeydown($event)',
         '(focus)': 'handleOpen($event)',
         '(click)': 'handleOpen($event)',
@@ -229,16 +228,35 @@ export class ColorPickerDirective implements OnChanges, OnDestroy {
     private readonly overlay = inject(Overlay)
 
     constructor() {
-        // Not a host binding: the host may be an ng-container, which can't have attributes
+        // A text field that opens the dialog is a combobox, the role that may say it has a popup, unless the app gave
+        // it a role of its own
+        const node: Node | undefined = this.elRef.nativeElement
+        const host = node?.nodeType == Node.ELEMENT_NODE ? node as Element : undefined
+        const tag = host?.tagName.toUpperCase()
+        if (tag == 'INPUT' && !host?.hasAttribute('role'))
+            host?.setAttribute('role', 'combobox')
+
+        // Not host bindings: the host may be an ng-container, which can't have attributes, or an element without a
+        // role, which can't say it opens a popup
+        const opensPopup = tag == 'INPUT' || tag == 'BUTTON' || !!host?.hasAttribute('role')
         effect(() => {
-            const el: Node | undefined = this.elRef.nativeElement
-            if (el?.nodeType != Node.ELEMENT_NODE)
+            if (!host || !opensPopup)
                 return
 
-            if (this.dialogDisplay() == DialogDisplayEnum.popup)
-                (el as Element).setAttribute('aria-expanded', `${this.expanded()}`)
-            else
-                (el as Element).removeAttribute('aria-expanded')
+            if (this.dialogDisplay() == DialogDisplayEnum.popup) {
+                const expanded = this.expanded()
+                host.setAttribute('aria-haspopup', 'dialog')
+                host.setAttribute('aria-expanded', `${expanded}`)
+                const dialogId = expanded ? this.dialog?.dialogId : undefined
+                if (dialogId)
+                    host.setAttribute('aria-controls', dialogId)
+                else
+                    host.removeAttribute('aria-controls')
+            } else {
+                host.removeAttribute('aria-haspopup')
+                host.removeAttribute('aria-expanded')
+                host.removeAttribute('aria-controls')
+            }
         })
 
         // The dialog has the classes it's given, and loses the ones it no longer is

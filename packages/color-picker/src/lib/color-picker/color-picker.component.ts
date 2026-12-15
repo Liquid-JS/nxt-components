@@ -9,6 +9,9 @@ import { SliderDirective } from '../slider.directive'
 import { injectColorPickerTexts } from '../texts'
 import { TextDirective } from '../text.directive'
 
+/** @internal */
+let nextDialogId = 0
+
 /**
  * @internal
  */
@@ -34,6 +37,9 @@ export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewChecked
     readonly colorModeInternal = ColorModeInternal
 
     readonly texts = injectColorPickerTexts()
+
+    /** @internal The dialog's id, which the element that opens it refers to */
+    readonly dialogId = `nxt-color-picker-${nextDialogId++}`
 
     private hsva?: Hsva
     private cmyk?: Cmyk

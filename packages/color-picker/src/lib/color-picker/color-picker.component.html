@@ -1,5 +1,6 @@
 @if (show) {
 <div class="color-picker"
+    [id]="dialogId"
     role="dialog"
     [attr.aria-label]="texts().dialog"
     (keydown)="onDialogKeydown($event)"

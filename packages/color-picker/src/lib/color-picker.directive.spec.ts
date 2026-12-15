@@ -50,6 +50,29 @@ describe('ColorPickerDirective', () => {
 })
 
 @Component({
+    template: '<span [nxtColor]="\'#ff0000\'">Change me</span><button type="button" [nxtColor]="\'#ff0000\'">Change</button>',
+    imports: [ColorPickerDirective]
+})
+class TriggerHostComponent {}
+
+describe('ColorPickerDirective on elements other than a field', () => {
+    it('should say a button opens the dialog, but not an element without a role', async () => {
+        const fixture = TestBed.createComponent(TriggerHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const span: HTMLElement = fixture.nativeElement.querySelector('span')
+        expect(span.hasAttribute('aria-haspopup')).toBe(false)
+        expect(span.hasAttribute('aria-expanded')).toBe(false)
+        expect(span.hasAttribute('role')).toBe(false)
+        const button: HTMLElement = fixture.nativeElement.querySelector('button')
+        expect(button.getAttribute('aria-haspopup')).toBe('dialog')
+        expect(button.getAttribute('aria-expanded')).toBe('false')
+        expect(button.hasAttribute('role')).toBe(false)
+    })
+})
+
+@Component({
     template: '<input [nxtColor]="color()" (nxtColorChange)="color.set($event)" (colorSelect)="selected = $event" (colorSelectCancel)="cancelled = cancelled + 1" outputFormat="hex" alphaChannel="disabled" />',
     imports: [ColorPickerDirective]
 })
@@ -90,6 +113,7 @@ describe('ColorPickerDirective by keyboard', () => {
 
     it('should open the dialog and move focus into it with Arrow Down', async () => {
         expect(input.getAttribute('aria-haspopup')).toBe('dialog')
+        expect(input.getAttribute('role')).toBe('combobox')
         expect(input.getAttribute('aria-expanded')).toBe('false')
 
         key(input, { key: 'ArrowDown' })
@@ -98,6 +122,7 @@ describe('ColorPickerDirective by keyboard', () => {
         expect(dialog()?.getAttribute('role')).toBe('dialog')
         expect(dialog()?.getAttribute('aria-label')).toBe('Color picker')
         expect(input.getAttribute('aria-expanded')).toBe('true')
+        expect(input.getAttribute('aria-controls')).toBe(dialog()?.id ?? null)
         expect(document.activeElement).toBe(sliders()[0])
     })
 
