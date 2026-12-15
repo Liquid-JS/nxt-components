@@ -65,6 +65,10 @@
                         ],
                         "tsConfig": "packages/demo/tsconfig.app.json",
                         "inlineStyleLanguage": "scss",
+                        "allowedCommonJsDependencies": [
+                            "diacritics",
+                            "i18n-iso-countries"
+                        ],
                         "assets": [
                             "packages/demo/src/favicon.ico",
                             "packages/demo/src/favicon.png",
@@ -96,12 +100,12 @@
                             "budgets": [
                                 {
                                     "type": "initial",
-                                    "maximumWarning": "500kb",
+                                    "maximumWarning": "800kb",
                                     "maximumError": "1mb"
                                 },
                                 {
                                     "type": "anyComponentStyle",
-                                    "maximumWarning": "500kb",
+                                    "maximumWarning": "600kb",
                                     "maximumError": "1mb"
                                 }
                             ],
