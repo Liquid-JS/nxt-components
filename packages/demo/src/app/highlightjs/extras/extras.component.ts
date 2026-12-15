@@ -46,7 +46,7 @@ export class ExtrasComponent {
                     ? import(`./${p.path}/${p.path}.component.ts`, { with: { loader: 'text' } })
                     : import(`./${p.path}/${p.path}.component.${ext}`))
             ])
-                .then(resolveTempaltes(p, 'pick-datetime/validation'))
+                .then(resolveTempaltes(p, 'highlightjs/extras'))
             )
         )
     })

@@ -32,7 +32,7 @@ export class AppHighlightjsComponent {
                     ? import(`../examples/${p.path}/${p.path}.component.ts`, { with: { loader: 'text' } })
                     : import(`../examples/${p.path}/${p.path}.component.${ext}`))
             ])
-                .then(resolveTempaltes(p, 'flags/examples'))
+                .then(resolveTempaltes(p, 'highlightjs/examples'))
             )
         )
     })
