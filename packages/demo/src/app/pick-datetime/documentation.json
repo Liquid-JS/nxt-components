@@ -233,8 +233,8 @@
         },
         {
             "name": "MomentDateTimeAdapterOptions",
-            "id": "interface-MomentDateTimeAdapterOptions-a257228dad8f852ff7269645f4bf50f703eaa610e57af92f2dffbba1210a40a43a68be89dcb34d505c34dd4f6a55aca60428f409557e3157821cc20fe372e513",
-            "file": "moment-adapter/src/date-time-adapter.class.ts",
+            "id": "interface-MomentDateTimeAdapterOptions-498d799680164b47f6ee0463b15b37306c8ab171297cf85d17ef6c927d1154f04fff1461c4e70d1f94d07cc72e3b7f3798efae613be09adeebd303926e4899fe",
+            "file": "src/moment-adapter/date-time-adapter.class.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -608,8 +608,8 @@
         },
         {
             "name": "MomentDateTimeAdapter",
-            "id": "injectable-MomentDateTimeAdapter-a257228dad8f852ff7269645f4bf50f703eaa610e57af92f2dffbba1210a40a43a68be89dcb34d505c34dd4f6a55aca60428f409557e3157821cc20fe372e513",
-            "file": "moment-adapter/src/date-time-adapter.class.ts",
+            "id": "injectable-MomentDateTimeAdapter-498d799680164b47f6ee0463b15b37306c8ab171297cf85d17ef6c927d1154f04fff1461c4e70d1f94d07cc72e3b7f3798efae613be09adeebd303926e4899fe",
+            "file": "src/moment-adapter/date-time-adapter.class.ts",
             "coverageIgnore": false,
             "properties": [
                 {
@@ -2471,8 +2471,8 @@
         },
         {
             "name": "NativeDateTimeAdapter",
-            "id": "injectable-NativeDateTimeAdapter-964eb97e93194dd071b74a54ff2df7603a1be5c0fa4fa8785009a6d86a5ec21e3a000eef8d86d63feecff5526f76bb69aba2baf81f1bdd3cf0dba7775f79f226",
-            "file": "native-adapter/src/date-time-adapter.class.ts",
+            "id": "injectable-NativeDateTimeAdapter-5d311e13c9cce9f2b1377a1ca89b32492886bca74a00ea1de038f9aa6174fecb0ec2ec7be0c292e140539d569bb6b8e141bb4d3f81aa2bfc9876f279691dbabf",
+            "file": "src/native-adapter/date-time-adapter.class.ts",
             "coverageIgnore": false,
             "properties": [
                 {
@@ -13874,7 +13874,7 @@
                 "name": "NXT_MOMENT_DATE_TIME_ADAPTER_OPTIONS",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "moment-adapter/src/date-time-adapter.class.ts",
+                "file": "src/moment-adapter/date-time-adapter.class.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -13887,7 +13887,7 @@
         "functions": [
             {
                 "name": "provideMomentDateTimeAdapter",
-                "file": "moment-adapter/src/public-api.ts",
+                "file": "src/moment-adapter/public-api.ts",
                 "ctype": "miscellaneous",
                 "subtype": "function",
                 "coverageIgnore": false,
@@ -13901,7 +13901,7 @@
             },
             {
                 "name": "provideNativeDateTimeAdapter",
-                "file": "native-adapter/src/public-api.ts",
+                "file": "src/native-adapter/public-api.ts",
                 "ctype": "miscellaneous",
                 "subtype": "function",
                 "coverageIgnore": false,
@@ -14011,12 +14011,12 @@
                     "description": "<p>InjectionToken for date time picker that can be used to override default format</p>\n"
                 }
             ],
-            "moment-adapter/src/date-time-adapter.class.ts": [
+            "src/moment-adapter/date-time-adapter.class.ts": [
                 {
                     "name": "NXT_MOMENT_DATE_TIME_ADAPTER_OPTIONS",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "moment-adapter/src/date-time-adapter.class.ts",
+                    "file": "src/moment-adapter/date-time-adapter.class.ts",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
@@ -14028,10 +14028,10 @@
             ]
         },
         "groupedFunctions": {
-            "moment-adapter/src/public-api.ts": [
+            "src/moment-adapter/public-api.ts": [
                 {
                     "name": "provideMomentDateTimeAdapter",
-                    "file": "moment-adapter/src/public-api.ts",
+                    "file": "src/moment-adapter/public-api.ts",
                     "ctype": "miscellaneous",
                     "subtype": "function",
                     "coverageIgnore": false,
@@ -14044,10 +14044,10 @@
                     "returnType": "Provider[]"
                 }
             ],
-            "native-adapter/src/public-api.ts": [
+            "src/native-adapter/public-api.ts": [
                 {
                     "name": "provideNativeDateTimeAdapter",
-                    "file": "native-adapter/src/public-api.ts",
+                    "file": "src/native-adapter/public-api.ts",
                     "ctype": "miscellaneous",
                     "subtype": "function",
                     "coverageIgnore": false,

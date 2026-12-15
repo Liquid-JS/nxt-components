@@ -60,7 +60,7 @@
         },
         {
             "name": "SitemapBuilderOptions",
-            "id": "interface-SitemapBuilderOptions-43b98b7ac2c87f6d03e58a136bb8a621acdcd5de57f3013ba1dc6ae895c3eca06b63268d586bdd385a95e1c5a93ec3499b7d6dbc0e78a0efaf832b0297282fc5",
+            "id": "interface-SitemapBuilderOptions-1774362becf0d18ee5a55c6e97571aec4a7e69ecd5f292e3b72d9c507725a727841a7d48a515f771fae3e1a7763ec0cbd77fa86a079f5776a3460abbeac48727",
             "file": "src/builders/sitemap/schema.ts",
             "deprecated": false,
             "deprecationMessage": "",
@@ -88,8 +88,20 @@
                     "indexKey": "",
                     "optional": true,
                     "description": "<p>Change frequency, how often the content is expected to change</p>\n",
-                    "line": 33,
+                    "line": 37,
                     "rawdescription": "\n\nChange frequency, how often the content is expected to change\n"
+                },
+                {
+                    "name": "exclude",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string[]",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "<p>Routes to leave out, as globs (e.g. <code>admin/**</code>) or regular expressions written as <code>/pattern/flags</code> (e.g. <code>/^(admin|account)/i</code>), matched against the route&#39;s path without the leading slash (e.g. <code>blog/first-post</code>; the root route is an empty string)</p>\n",
+                    "line": 49,
+                    "rawdescription": "\n\nRoutes to leave out, as globs (e.g. `admin/**`) or regular expressions written as `/pattern/flags` (e.g. `/^(admin|account)/i`), matched against the route's path without the leading slash (e.g. `blog/first-post`; the root route is an empty string)\n"
                 },
                 {
                     "name": "lastMod",
@@ -99,9 +111,21 @@
                     "type": "unknown & string",
                     "indexKey": "",
                     "optional": true,
-                    "description": "<p>Either ISO date, datetime, or a string &#39;today&#39;; last modified date of the pages</p>\n",
+                    "description": "<p>Either ISO date, datetime, or a string &#39;today&#39;; last modified date of the pages that don&#39;t give their own (see <code>pageLastMod</code>)</p>\n",
                     "line": 23,
-                    "rawdescription": "\n\nEither ISO date, datetime, or a string 'today'; last modified date of the pages\n"
+                    "rawdescription": "\n\nEither ISO date, datetime, or a string 'today'; last modified date of the pages that don't give their own (see `pageLastMod`)\n"
+                },
+                {
+                    "name": "pageLastMod",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "<p>Take a page&#39;s last modified date from its own head, <code>&lt;meta property=&quot;article:modified_time&quot;&gt;</code> or else <code>&lt;meta property=&quot;og:updated_time&quot;&gt;</code>, ahead of <code>lastMod</code>; the build&#39;s files and times never count</p>\n",
+                    "line": 33,
+                    "rawdescription": "\n\nTake a page's last modified date from its own head, `<meta property=\"article:modified_time\">` or else `<meta property=\"og:updated_time\">`, ahead of `lastMod`; the build's files and times never count\n"
                 },
                 {
                     "name": "priority",
@@ -112,8 +136,20 @@
                     "indexKey": "",
                     "optional": true,
                     "description": "<p>Url priority</p>\n",
-                    "line": 37,
+                    "line": 41,
                     "rawdescription": "\n\nUrl priority\n"
+                },
+                {
+                    "name": "skipRedirects",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "<p>Leave out pages that only redirect elsewhere, as Angular prerenders routes with <code>redirectTo</code> (a <code>&lt;meta http-equiv=&quot;refresh&quot;&gt;</code> with a URL)</p>\n",
+                    "line": 53,
+                    "rawdescription": "\n\nLeave out pages that only redirect elsewhere, as Angular prerenders routes with `redirectTo` (a `<meta http-equiv=\"refresh\">` with a URL)\n"
                 },
                 {
                     "name": "srcDirectory",
@@ -136,7 +172,7 @@
                     "indexKey": "",
                     "optional": true,
                     "description": "<p>Include trailing slash in the URLs; disabling this option will likely cause redirects when serving prerendered pages</p>\n",
-                    "line": 41,
+                    "line": 45,
                     "rawdescription": "\n\nInclude trailing slash in the URLs; disabling this option will likely cause redirects when serving prerendered pages\n"
                 }
             ],
@@ -170,7 +206,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Builder<SitemapBuilderOptions & JsonObject>",
-                "defaultValue": "createBuilder(async (options: SitemapBuilderOptions, context: BuilderContext): Promise<BuilderOutput> => {\n    const srcDirectory = withTrailingSlash(options.srcDirectory)\n    const baseUrl = new URL(withTrailingSlash(options.baseUrl))\n    const path = baseUrl.pathname\n    const lastmod = options.lastMod == 'today'\n        ? new Date()\n        : options.lastMod\n            ? new Date(options.lastMod)\n            : undefined\n\n    const changefreq = options.changeFreq\n    const priority = options.priority ?? 0.5\n\n    const targetFile = normalize(join(srcDirectory, 'sitemap.xml'))\n\n    context.reportStatus(`Generating sitemap in ${targetFile}.`)\n\n    try {\n        const files = await findFiles(srcDirectory, 'index.html')\n\n        if (!files.length) {\n            throw new Error(`No matching files found in ${srcDirectory}.`)\n        }\n\n        const sitemap = new SitemapStream({ hostname: options.baseUrl })\n        const target = createWriteStream(targetFile)\n        const promise = streamToPromise(sitemap.pipe(target))\n\n        files.forEach(file => {\n            let pathname = path + file\n            if (!options.trailingSlash && pathname.endsWith('/'))\n                pathname = pathname.substring(0, pathname.length - 1)\n            if (options.trailingSlash)\n                pathname = withTrailingSlash(pathname)\n\n            sitemap.write({\n                url: pathname,\n                changefreq,\n                priority,\n                lastmod\n            })\n        })\n        sitemap.end()\n\n        await promise\n    } catch (err) {\n        context.logger.error('Failed to generate sitemap.')\n        return {\n            success: false,\n            error: (err as Error).message\n        }\n    }\n\n    context.reportStatus('Done.')\n    return { success: true }\n})",
+                "defaultValue": "createBuilder(async (options: SitemapBuilderOptions, context: BuilderContext): Promise<BuilderOutput> => {\n    const srcDirectory = withTrailingSlash(options.srcDirectory)\n    const baseUrl = new URL(withTrailingSlash(options.baseUrl))\n    const path = baseUrl.pathname\n    const lastmod = options.lastMod == 'today'\n        ? new Date()\n        : options.lastMod\n            ? new Date(options.lastMod)\n            : undefined\n\n    const changefreq = options.changeFreq\n    const priority = options.priority ?? 0.5\n\n    const targetFile = normalize(join(srcDirectory, 'sitemap.xml'))\n\n    context.reportStatus(`Generating sitemap in ${targetFile}.`)\n\n    try {\n        const found = await findFiles(srcDirectory, 'index.html')\n\n        if (!found.length) {\n            throw new Error(`No matching files found in ${srcDirectory}.`)\n        }\n\n        const excluded = routeMatcher(options.exclude ?? [])\n        const files = new Array<{ file: string, lastmod?: Date }>()\n        for (const file of found) {\n            if (excluded(file))\n                continue\n            const html = await readFile(join(srcDirectory, file, 'index.html'), 'utf8')\n            if ((options.skipRedirects ?? true) && isRedirect(html))\n                continue\n            const stated = (options.pageLastMod ?? true) ? pageLastMod(html) : undefined\n            const date = stated === undefined ? undefined : new Date(stated)\n            if (date && isNaN(date.getTime()))\n                context.logger.warn(`Route \"${file}\" states its last modified date as \"${stated}\", which isn't a date; ${lastmod ? 'using lastMod' : 'leaving it out'}.`)\n            files.push({ file, lastmod: date && !isNaN(date.getTime()) ? date : lastmod })\n        }\n\n        const sitemap = new SitemapStream({ hostname: options.baseUrl })\n        const target = createWriteStream(targetFile)\n        const promise = streamToPromise(sitemap.pipe(target))\n\n        files.forEach(({ file, lastmod: date }) => {\n            let pathname = path + file\n            if (!options.trailingSlash && pathname.endsWith('/'))\n                pathname = pathname.substring(0, pathname.length - 1)\n            if (options.trailingSlash)\n                pathname = withTrailingSlash(pathname)\n\n            sitemap.write({\n                url: pathname,\n                changefreq,\n                priority,\n                lastmod: date\n            })\n        })\n        sitemap.end()\n\n        await promise\n    } catch (err) {\n        context.logger.error('Failed to generate sitemap.')\n        return {\n            success: false,\n            error: (err as Error).message\n        }\n    }\n\n    context.reportStatus('Done.')\n    return { success: true }\n})",
                 "rawdescription": "Angular builder for generating sitemap from prerendered routes",
                 "description": "<p>Angular builder for generating sitemap from prerendered routes</p>\n"
             }
@@ -195,6 +231,7 @@
                         "deprecationMessage": ""
                     }
                 ],
+                "returnType": "Rule",
                 "jsdoctags": [
                     {
                         "name": "options",
@@ -221,7 +258,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Builder<SitemapBuilderOptions & JsonObject>",
-                    "defaultValue": "createBuilder(async (options: SitemapBuilderOptions, context: BuilderContext): Promise<BuilderOutput> => {\n    const srcDirectory = withTrailingSlash(options.srcDirectory)\n    const baseUrl = new URL(withTrailingSlash(options.baseUrl))\n    const path = baseUrl.pathname\n    const lastmod = options.lastMod == 'today'\n        ? new Date()\n        : options.lastMod\n            ? new Date(options.lastMod)\n            : undefined\n\n    const changefreq = options.changeFreq\n    const priority = options.priority ?? 0.5\n\n    const targetFile = normalize(join(srcDirectory, 'sitemap.xml'))\n\n    context.reportStatus(`Generating sitemap in ${targetFile}.`)\n\n    try {\n        const files = await findFiles(srcDirectory, 'index.html')\n\n        if (!files.length) {\n            throw new Error(`No matching files found in ${srcDirectory}.`)\n        }\n\n        const sitemap = new SitemapStream({ hostname: options.baseUrl })\n        const target = createWriteStream(targetFile)\n        const promise = streamToPromise(sitemap.pipe(target))\n\n        files.forEach(file => {\n            let pathname = path + file\n            if (!options.trailingSlash && pathname.endsWith('/'))\n                pathname = pathname.substring(0, pathname.length - 1)\n            if (options.trailingSlash)\n                pathname = withTrailingSlash(pathname)\n\n            sitemap.write({\n                url: pathname,\n                changefreq,\n                priority,\n                lastmod\n            })\n        })\n        sitemap.end()\n\n        await promise\n    } catch (err) {\n        context.logger.error('Failed to generate sitemap.')\n        return {\n            success: false,\n            error: (err as Error).message\n        }\n    }\n\n    context.reportStatus('Done.')\n    return { success: true }\n})",
+                    "defaultValue": "createBuilder(async (options: SitemapBuilderOptions, context: BuilderContext): Promise<BuilderOutput> => {\n    const srcDirectory = withTrailingSlash(options.srcDirectory)\n    const baseUrl = new URL(withTrailingSlash(options.baseUrl))\n    const path = baseUrl.pathname\n    const lastmod = options.lastMod == 'today'\n        ? new Date()\n        : options.lastMod\n            ? new Date(options.lastMod)\n            : undefined\n\n    const changefreq = options.changeFreq\n    const priority = options.priority ?? 0.5\n\n    const targetFile = normalize(join(srcDirectory, 'sitemap.xml'))\n\n    context.reportStatus(`Generating sitemap in ${targetFile}.`)\n\n    try {\n        const found = await findFiles(srcDirectory, 'index.html')\n\n        if (!found.length) {\n            throw new Error(`No matching files found in ${srcDirectory}.`)\n        }\n\n        const excluded = routeMatcher(options.exclude ?? [])\n        const files = new Array<{ file: string, lastmod?: Date }>()\n        for (const file of found) {\n            if (excluded(file))\n                continue\n            const html = await readFile(join(srcDirectory, file, 'index.html'), 'utf8')\n            if ((options.skipRedirects ?? true) && isRedirect(html))\n                continue\n            const stated = (options.pageLastMod ?? true) ? pageLastMod(html) : undefined\n            const date = stated === undefined ? undefined : new Date(stated)\n            if (date && isNaN(date.getTime()))\n                context.logger.warn(`Route \"${file}\" states its last modified date as \"${stated}\", which isn't a date; ${lastmod ? 'using lastMod' : 'leaving it out'}.`)\n            files.push({ file, lastmod: date && !isNaN(date.getTime()) ? date : lastmod })\n        }\n\n        const sitemap = new SitemapStream({ hostname: options.baseUrl })\n        const target = createWriteStream(targetFile)\n        const promise = streamToPromise(sitemap.pipe(target))\n\n        files.forEach(({ file, lastmod: date }) => {\n            let pathname = path + file\n            if (!options.trailingSlash && pathname.endsWith('/'))\n                pathname = pathname.substring(0, pathname.length - 1)\n            if (options.trailingSlash)\n                pathname = withTrailingSlash(pathname)\n\n            sitemap.write({\n                url: pathname,\n                changefreq,\n                priority,\n                lastmod: date\n            })\n        })\n        sitemap.end()\n\n        await promise\n    } catch (err) {\n        context.logger.error('Failed to generate sitemap.')\n        return {\n            success: false,\n            error: (err as Error).message\n        }\n    }\n\n    context.reportStatus('Done.')\n    return { success: true }\n})",
                     "rawdescription": "Angular builder for generating sitemap from prerendered routes",
                     "description": "<p>Angular builder for generating sitemap from prerendered routes</p>\n"
                 }
@@ -248,6 +285,7 @@
                             "deprecationMessage": ""
                         }
                     ],
+                    "returnType": "Rule",
                     "jsdoctags": [
                         {
                             "name": "options",

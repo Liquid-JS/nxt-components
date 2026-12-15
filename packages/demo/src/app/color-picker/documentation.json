@@ -1481,7 +1481,7 @@
         },
         {
             "name": "ColorPickerDirective",
-            "id": "directive-ColorPickerDirective-5375e35b3c55e87a5de0be839e201e3a6553bdc2cacf234132782c13b91572d4721c3ad0d99afd30f019a8dc9f4dc260d53fb2aa1ee9794c30945db96cb811dc",
+            "id": "directive-ColorPickerDirective-b1eae5f7c37623d40a248330c2a3b9b81a59e92d95ac0559dcd89cdf2543895fbe550f7cfd7a96f21b498c6de8da93806abe0b193d73089c075fbe31b1e09d4c",
             "file": "src/lib/color-picker.directive.ts",
             "type": "directive",
             "description": "",
@@ -1536,7 +1536,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Show a Cancel / Reset button which resets the color</p>\n",
-                    "line": 166,
+                    "line": 172,
                     "rawdescription": "\nShow a Cancel / Reset button which resets the color",
                     "modifierKind": [
                         148
@@ -1553,7 +1553,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Lets the user clear the color: the dialog has a Clear button, and emptying the input clears it; the color is\nthen an empty string</p>\n",
-                    "line": 172,
+                    "line": 178,
                     "rawdescription": "\n\nLets the user clear the color: the dialog has a Clear button, and emptying the input clears it; the color is\nthen an empty string\n",
                     "modifierKind": [
                         148
@@ -1570,7 +1570,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Close the color picker dialog when user clicks outside</p>\n",
-                    "line": 160,
+                    "line": 166,
                     "rawdescription": "\nClose the color picker dialog when user clicks outside",
                     "modifierKind": [
                         148
@@ -1589,6 +1589,22 @@
                     "description": "<p>Enables CMYK input format and color change event</p>\n",
                     "line": 125,
                     "rawdescription": "\nEnables CMYK input format and color change event",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "dialogClass",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string | string[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Classes of the dialog&#39;s element, <code>nxt-color-picker</code>, e.g. to style one picker&#39;s dialog, which opens in the\noverlay container, apart from the others</p>\n",
+                    "line": 158,
+                    "rawdescription": "\n\nClasses of the dialog's element, `nxt-color-picker`, e.g. to style one picker's dialog, which opens in the\noverlay container, apart from the others\n",
                     "modifierKind": [
                         148
                     ],
@@ -1687,7 +1703,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Array of HTML elements that will be ignored when clicked</p>\n",
-                    "line": 155,
+                    "line": 161,
                     "rawdescription": "\nArray of HTML elements that will be ignored when clicked",
                     "modifierKind": [
                         148
@@ -1703,7 +1719,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Use this option to set the max colors allowed in presets</p>\n",
-                    "line": 178,
+                    "line": 184,
                     "rawdescription": "\nUse this option to set the max colors allowed in presets",
                     "modifierKind": [
                         148
@@ -1737,7 +1753,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Show an OK / Apply button which saves the color</p>\n",
-                    "line": 163,
+                    "line": 169,
                     "rawdescription": "\nShow an OK / Apply button which saves the color",
                     "modifierKind": [
                         148
@@ -1821,7 +1837,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Show buttons to add / remove preset colors</p>\n",
-                    "line": 175,
+                    "line": 181,
                     "rawdescription": "\nShow buttons to add / remove preset colors",
                     "modifierKind": [
                         148
@@ -1855,7 +1871,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Save currently selected color when user clicks outside</p>\n",
-                    "line": 158,
+                    "line": 164,
                     "rawdescription": "\nSave currently selected color when user clicks outside",
                     "modifierKind": [
                         148
@@ -1889,7 +1905,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Create dialog component in the root view container</p>\n<p>Note: The root component needs to have public viewContainerRef.</p>\n",
-                    "line": 185,
+                    "line": 191,
                     "rawdescription": "\n\nCreate dialog component in the root view container\n\nNote: The root component needs to have public viewContainerRef.\n",
                     "modifierKind": [
                         148
@@ -1924,7 +1940,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Current color value, emit when dialog is closed</p>\n",
-                    "line": 190,
+                    "line": 196,
                     "rawdescription": "\nCurrent color value, emit when dialog is closed",
                     "modifierKind": [
                         148
@@ -1940,7 +1956,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Outputs the color as CMYK string if CMYK is enabled</p>\n",
-                    "line": 213,
+                    "line": 219,
                     "rawdescription": "\nOutputs the color as CMYK string if CMYK is enabled",
                     "modifierKind": [
                         148
@@ -1955,9 +1971,9 @@
                     "type": "string",
                     "indexKey": "",
                     "optional": false,
-                    "description": "<p>Color select canceled, emit when Cancel button is pressed</p>\n",
-                    "line": 206,
-                    "rawdescription": "\nColor select canceled, emit when Cancel button is pressed",
+                    "description": "<p>Selected color value, emit when OK button pressed or user clicks outside (if saveClickOutside is true)</p>\n",
+                    "line": 212,
+                    "rawdescription": "\nSelected color value, emit when OK button pressed or user clicks outside (if saveClickOutside is true)",
                     "modifierKind": [
                         148
                     ],
@@ -1971,9 +1987,9 @@
                     "type": "void",
                     "indexKey": "",
                     "optional": false,
-                    "description": "<p>Selected color value, emit when OK button pressed or user clicks outside (if saveClickOutside is true)</p>\n",
-                    "line": 208,
-                    "rawdescription": "\nSelected color value, emit when OK button pressed or user clicks outside (if saveClickOutside is true)",
+                    "description": "<p>Color select canceled, emit when Cancel button is pressed</p>\n",
+                    "line": 214,
+                    "rawdescription": "\nColor select canceled, emit when Cancel button is pressed",
                     "modifierKind": [
                         148
                     ],
@@ -1988,7 +2004,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Input name and its value, emit when user changes color through inputs</p>\n",
-                    "line": 193,
+                    "line": 199,
                     "rawdescription": "\nInput name and its value, emit when user changes color through inputs",
                     "modifierKind": [
                         148
@@ -2004,7 +2020,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Changed color value, emit when color changes</p>\n",
-                    "line": 210,
+                    "line": 216,
                     "rawdescription": "\nChanged color value, emit when color changes",
                     "modifierKind": [
                         148
@@ -2020,7 +2036,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Current color value, emit when dialog is isOpen</p>\n",
-                    "line": 188,
+                    "line": 194,
                     "rawdescription": "\nCurrent color value, emit when dialog is isOpen",
                     "modifierKind": [
                         148
@@ -2036,7 +2052,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Preset colors, emit when preset color is added / removed</p>\n",
-                    "line": 216,
+                    "line": 222,
                     "rawdescription": "\nPreset colors, emit when preset color is added / removed",
                     "modifierKind": [
                         148
@@ -2052,7 +2068,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Slider name and its value, emit when user changes color through slider</p>\n",
-                    "line": 201,
+                    "line": 207,
                     "rawdescription": "\nSlider name and its value, emit when user changes color through slider",
                     "modifierKind": [
                         148
@@ -2068,7 +2084,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Slider name and current color, emit when slider dragging ends</p>\n",
-                    "line": 203,
+                    "line": 209,
                     "rawdescription": "\nSlider name and current color, emit when slider dragging ends",
                     "modifierKind": [
                         148
@@ -2084,7 +2100,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Slider name and current color, emit when slider dragging starts</p>\n",
-                    "line": 199,
+                    "line": 205,
                     "rawdescription": "\nSlider name and current color, emit when slider dragging starts",
                     "modifierKind": [
                         148
@@ -2100,7 +2116,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Status of the dialog, emit when dialog is isOpen / closed</p>\n",
-                    "line": 196,
+                    "line": 202,
                     "rawdescription": "\nStatus of the dialog, emit when dialog is isOpen / closed",
                     "modifierKind": [
                         148
@@ -2138,7 +2154,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 339,
+                    "line": 389,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2151,7 +2167,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 326,
+                    "line": 376,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2173,7 +2189,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 312,
+                    "line": 362,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2208,7 +2224,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 319,
+                    "line": 369,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2253,7 +2269,7 @@
                     "optional": false,
                     "returnType": "\"light\" | \"dark\"",
                     "typeParameters": [],
-                    "line": 361,
+                    "line": 411,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n\nGet text color mode to ensure good contrast with selected color\n\n",
@@ -2261,8 +2277,8 @@
                     "jsdoctags": [
                         {
                             "name": {
-                                "pos": 13128,
-                                "end": 13130,
+                                "pos": 15452,
+                                "end": 15454,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16842752,
@@ -2276,8 +2292,8 @@
                             "deprecationMessage": "",
                             "defaultValue": "new Rgba(1, 1, 1, 1, true)",
                             "tagName": {
-                                "pos": 13122,
-                                "end": 13127,
+                                "pos": 15446,
+                                "end": 15451,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16842752,
@@ -2288,8 +2304,8 @@
                         },
                         {
                             "name": {
-                                "pos": 13222,
-                                "end": 13224,
+                                "pos": 15546,
+                                "end": 15548,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16842752,
@@ -2303,8 +2319,8 @@
                             "deprecationMessage": "",
                             "defaultValue": "this.dialog?.rgbaText",
                             "tagName": {
-                                "pos": 13216,
-                                "end": 13221,
+                                "pos": 15540,
+                                "end": 15545,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16842752,
@@ -2315,8 +2331,8 @@
                         },
                         {
                             "tagName": {
-                                "pos": 13287,
-                                "end": 13294,
+                                "pos": 15611,
+                                "end": 15618,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16842752,
@@ -2334,6 +2350,15 @@
                 "OnChanges",
                 "OnDestroy"
             ],
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [],
+                "line": 228,
+                "rawdescription": "\n"
+            },
             "relationships": {
                 "incoming": [],
                 "outgoing": [

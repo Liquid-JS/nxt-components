@@ -3,7 +3,7 @@
         {
             "name": "GistFilePipe",
             "id": "pipe-GistFilePipe-e943cd33ea18ea65dc3111664e7791d09847b0be06621fc0e9afaa38cdb48a2b5dc72ac93914198e0ccffc216d9191a0eaf5ea5836b7b00b34f8378d4aee6e95",
-            "file": "extras/src/gist.ts",
+            "file": "src/extras/gist.ts",
             "type": "pipe",
             "coverageIgnore": false,
             "deprecated": false,
@@ -79,7 +79,7 @@
         {
             "name": "ChangeStatus",
             "id": "interface-ChangeStatus-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -134,7 +134,7 @@
         {
             "name": "Files",
             "id": "interface-Files-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -172,7 +172,7 @@
         {
             "name": "Gist",
             "id": "interface-Gist-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -431,7 +431,7 @@
         {
             "name": "GistFile",
             "id": "interface-GistFile-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -534,7 +534,7 @@
         {
             "name": "GistOptions",
             "id": "interface-GistOptions-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -680,7 +680,7 @@
         {
             "name": "History",
             "id": "interface-History-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -804,7 +804,7 @@
         {
             "name": "Owner",
             "id": "interface-Owner-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -1039,7 +1039,7 @@
         {
             "name": "User",
             "id": "interface-User-e1ddffe858cb6eea0837ca6efafcf099d77bf6645d26a4b6d34baa8aba6b4a234315494e5d8d7d0e52b1f51b48adb22499a6e969995ad8c2a167f460e4d11ecb",
-            "file": "extras/src/gist.model.ts",
+            "file": "src/extras/gist.model.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
@@ -1392,7 +1392,7 @@
         },
         {
             "name": "HighlightLoaderStub",
-            "id": "injectable-HighlightLoaderStub-a7f0108229d4d8862be01c9fee2ed1bc5b1667ffed7bcee49b28a78a37893eb60a8a83b4023fa1b0f3bfd843ec2b1a31684b4667cc54852ef6856d85f9dbb47d",
+            "id": "injectable-HighlightLoaderStub-2b41e8c88aabf7226072ba41b90a17d409e3581cfc325e5ce8522c7c59972b68103e945fcaa49a40799beb9ed15c8f89a0a38d29c2a2290cbe695501e5e1de19",
             "file": "src/test-helpers.ts",
             "coverageIgnore": false,
             "properties": [
@@ -1655,7 +1655,7 @@
         },
         {
             "name": "HighlightBase",
-            "id": "directive-HighlightBase-22f1b75a17e8f1b8f158f45c3aca7012ec4035a34c16e16eb5796f31cf77a516ca98d75d253263075a810c740b4d1dbf4c968eb83ebfac348e2cadcc3951c5b3",
+            "id": "directive-HighlightBase-3653e10df7334955d4ab5809a4972295d9b803ee8b480e7718bb8ec89434682cf2657d27f116d4b4dd56bbe6ac6a158c65c3dfe86616a1e117bce23ac5a1886a",
             "file": "src/lib/highlight-base.directive.ts",
             "type": "directive",
             "description": "",
@@ -1753,7 +1753,7 @@
                     "optional": false,
                     "returnType": "HighlightResult | AutoHighlightResult | undefined",
                     "typeParameters": [],
-                    "line": 71,
+                    "line": 88,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n\nHighlights the code with the loaded Highlight.js, or returns `undefined` to show it as text\n",
@@ -1785,7 +1785,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 37,
+                "line": 42,
                 "rawdescription": "\n"
             },
             "relationships": {
@@ -2027,8 +2027,8 @@
         },
         {
             "name": "HighlightLineNumbersDirective",
-            "id": "directive-HighlightLineNumbersDirective-91fcfb4576ce7321ff3c1128f5964cc27e81846639b8ee6452744a84f980555ce8a953e7d87003295069005a424a8d5c430793bca93461938b12c9d967c0c289",
-            "file": "line-numbers/src/line-numbers.directive.ts",
+            "id": "directive-HighlightLineNumbersDirective-313fc47d4415972524446d877493a4ef53b61aab58cdf56a5b4b4a5e3bfc384d0f399108d0ff8c37fdf9598cd50df6f3487ac576f226ca583a97ccdb2f0e51a2",
+            "file": "src/line-numbers/line-numbers.directive.ts",
             "type": "directive",
             "description": "",
             "rawdescription": "\n",
@@ -2047,7 +2047,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 26,
+                    "line": 28,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2064,7 +2064,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 22,
+                    "line": 24,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2087,7 +2087,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 28,
+                "line": 30,
                 "rawdescription": "\n"
             },
             "relationships": {
@@ -2104,7 +2104,7 @@
                 "name": "NXT_HIGHLIGHT_FILE_LOCATION",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "extras/src/code-file-location.ts",
+                "file": "src/extras/code-file-location.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -2117,7 +2117,7 @@
         "functions": [
             {
                 "name": "activateLineNumbers",
-                "file": "line-numbers/src/line-numbers-lib.ts",
+                "file": "src/line-numbers/line-numbers-lib.ts",
                 "ctype": "miscellaneous",
                 "subtype": "function",
                 "coverageIgnore": false,
@@ -2180,7 +2180,7 @@
             },
             {
                 "name": "fileResource",
-                "file": "extras/src/code-loader.ts",
+                "file": "src/extras/code-loader.ts",
                 "ctype": "miscellaneous",
                 "subtype": "function",
                 "coverageIgnore": false,
@@ -2205,8 +2205,8 @@
                 "jsdoctags": [
                     {
                         "name": {
-                            "pos": 1625,
-                            "end": 1628,
+                            "pos": 1640,
+                            "end": 1643,
                             "kind": 80,
                             "id": 0,
                             "flags": 16777216,
@@ -2216,8 +2216,8 @@
                         "deprecated": false,
                         "deprecationMessage": "",
                         "tagName": {
-                            "pos": 1619,
-                            "end": 1624,
+                            "pos": 1634,
+                            "end": 1639,
                             "kind": 80,
                             "id": 0,
                             "flags": 16777216,
@@ -2239,7 +2239,7 @@
             },
             {
                 "name": "gistResource",
-                "file": "extras/src/code-loader.ts",
+                "file": "src/extras/code-loader.ts",
                 "ctype": "miscellaneous",
                 "subtype": "function",
                 "coverageIgnore": false,
@@ -2265,8 +2265,8 @@
                 "jsdoctags": [
                     {
                         "name": {
-                            "pos": 2439,
-                            "end": 2441,
+                            "pos": 2454,
+                            "end": 2456,
                             "kind": 80,
                             "id": 0,
                             "flags": 16777216,
@@ -2276,8 +2276,8 @@
                         "deprecated": false,
                         "deprecationMessage": "",
                         "tagName": {
-                            "pos": 2433,
-                            "end": 2438,
+                            "pos": 2448,
+                            "end": 2453,
                             "kind": 80,
                             "id": 0,
                             "flags": 16777216,
@@ -2300,7 +2300,7 @@
             },
             {
                 "name": "provideGistOptions",
-                "file": "extras/src/gist.model.ts",
+                "file": "src/extras/gist.model.ts",
                 "ctype": "miscellaneous",
                 "subtype": "function",
                 "coverageIgnore": false,
@@ -2365,12 +2365,12 @@
         "typealiases": [],
         "enumerations": [],
         "groupedVariables": {
-            "extras/src/code-file-location.ts": [
+            "src/extras/code-file-location.ts": [
                 {
                     "name": "NXT_HIGHLIGHT_FILE_LOCATION",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "extras/src/code-file-location.ts",
+                    "file": "src/extras/code-file-location.ts",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
@@ -2382,10 +2382,10 @@
             ]
         },
         "groupedFunctions": {
-            "line-numbers/src/line-numbers-lib.ts": [
+            "src/line-numbers/line-numbers-lib.ts": [
                 {
                     "name": "activateLineNumbers",
-                    "file": "line-numbers/src/line-numbers-lib.ts",
+                    "file": "src/line-numbers/line-numbers-lib.ts",
                     "ctype": "miscellaneous",
                     "subtype": "function",
                     "coverageIgnore": false,
@@ -2449,10 +2449,10 @@
                     ]
                 }
             ],
-            "extras/src/code-loader.ts": [
+            "src/extras/code-loader.ts": [
                 {
                     "name": "fileResource",
-                    "file": "extras/src/code-loader.ts",
+                    "file": "src/extras/code-loader.ts",
                     "ctype": "miscellaneous",
                     "subtype": "function",
                     "coverageIgnore": false,
@@ -2477,8 +2477,8 @@
                     "jsdoctags": [
                         {
                             "name": {
-                                "pos": 1625,
-                                "end": 1628,
+                                "pos": 1640,
+                                "end": 1643,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16777216,
@@ -2488,8 +2488,8 @@
                             "deprecated": false,
                             "deprecationMessage": "",
                             "tagName": {
-                                "pos": 1619,
-                                "end": 1624,
+                                "pos": 1634,
+                                "end": 1639,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16777216,
@@ -2511,7 +2511,7 @@
                 },
                 {
                     "name": "gistResource",
-                    "file": "extras/src/code-loader.ts",
+                    "file": "src/extras/code-loader.ts",
                     "ctype": "miscellaneous",
                     "subtype": "function",
                     "coverageIgnore": false,
@@ -2537,8 +2537,8 @@
                     "jsdoctags": [
                         {
                             "name": {
-                                "pos": 2439,
-                                "end": 2441,
+                                "pos": 2454,
+                                "end": 2456,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16777216,
@@ -2548,8 +2548,8 @@
                             "deprecated": false,
                             "deprecationMessage": "",
                             "tagName": {
-                                "pos": 2433,
-                                "end": 2438,
+                                "pos": 2448,
+                                "end": 2453,
                                 "kind": 80,
                                 "id": 0,
                                 "flags": 16777216,
@@ -2571,10 +2571,10 @@
                     ]
                 }
             ],
-            "extras/src/gist.model.ts": [
+            "src/extras/gist.model.ts": [
                 {
                     "name": "provideGistOptions",
-                    "file": "extras/src/gist.model.ts",
+                    "file": "src/extras/gist.model.ts",
                     "ctype": "miscellaneous",
                     "subtype": "function",
                     "coverageIgnore": false,
