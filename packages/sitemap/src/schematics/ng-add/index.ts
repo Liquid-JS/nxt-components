@@ -1,10 +1,10 @@
 import { join, normalize } from 'path'
 import { workspaces } from '@angular-devkit/core'
-import { SchematicContext, SchematicsException, Tree } from '@angular-devkit/schematics'
+import { Rule, SchematicContext, SchematicsException, Tree } from '@angular-devkit/schematics'
 import { createHost } from '../utils'
 import { NgAddSchematicOptions } from './schema'
 
-export function ngAdd(options: NgAddSchematicOptions) {
+export function ngAdd(options: NgAddSchematicOptions): Rule {
     return async (tree: Tree, _context: SchematicContext) => {
         const host = createHost(tree)
         const { workspace } = await workspaces.readWorkspace('/', host)
