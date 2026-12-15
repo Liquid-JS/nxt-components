@@ -185,17 +185,32 @@
     context.reportStatus(&#x60;Generating sitemap in ${targetFile}.&#x60;)
 
     try {
-        const files &#x3D; await findFiles(srcDirectory, &#x27;index.html&#x27;)
+        const found &#x3D; await findFiles(srcDirectory, &#x27;index.html&#x27;)
 
-        if (!files.length) {
+        if (!found.length) {
             throw new Error(&#x60;No matching files found in ${srcDirectory}.&#x60;)
+        }
+
+        const excluded &#x3D; routeMatcher(options.exclude ?? [])
+        const files &#x3D; new Array&lt;{ file: string, lastmod?: Date }&gt;()
+        for (const file of found) {
+            if (excluded(file))
+                continue
+            const html &#x3D; await readFile(join(srcDirectory, file, &#x27;index.html&#x27;), &#x27;utf8&#x27;)
+            if ((options.skipRedirects ?? true) &amp;&amp; isRedirect(html))
+                continue
+            const stated &#x3D; (options.pageLastMod ?? true) ? pageLastMod(html) : undefined
+            const date &#x3D; stated &#x3D;&#x3D;&#x3D; undefined ? undefined : new Date(stated)
+            if (date &amp;&amp; isNaN(date.getTime()))
+                context.logger.warn(&#x60;Route &quot;${file}&quot; states its last modified date as &quot;${stated}&quot;, which isn&#x27;t a date; ${lastmod ? &#x27;using lastMod&#x27; : &#x27;leaving it out&#x27;}.&#x60;)
+            files.push({ file, lastmod: date &amp;&amp; !isNaN(date.getTime()) ? date : lastmod })
         }
 
         const sitemap &#x3D; new SitemapStream({ hostname: options.baseUrl })
         const target &#x3D; createWriteStream(targetFile)
         const promise &#x3D; streamToPromise(sitemap.pipe(target))
 
-        files.forEach(file &#x3D;&gt; {
+        files.forEach(({ file, lastmod: date }) &#x3D;&gt; {
             let pathname &#x3D; path + file
             if (!options.trailingSlash &amp;&amp; pathname.endsWith(&#x27;/&#x27;))
                 pathname &#x3D; pathname.substring(0, pathname.length - 1)
@@ -206,7 +221,7 @@
                 url: pathname,
                 changefreq,
                 priority,
-                lastmod
+                lastmod: date
             })
         })
         sitemap.end()

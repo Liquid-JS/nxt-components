@@ -127,7 +127,34 @@
             &quot;baseUrl&quot;: &quot;https://liquid-js.github.io/nxt-components/demo&quot;
         }
     }
-}</code></pre></div><h3>Generating the sitemap</h3>
+}</code></pre></div><h3>Leaving out routes</h3>
+<p><code>exclude</code> leaves out routes whose path matches one of its patterns. The path has no leading or trailing slash, as in
+the router configuration (<code>blog/first-post</code>; the root route is an empty string). A pattern is a glob, or a regular
+expression written as <code>/pattern/flags</code>:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-json">&quot;options&quot;: {
+    &quot;srcDirectory&quot;: &quot;./dist/demo/browser&quot;,
+    &quot;baseUrl&quot;: &quot;https://example.com&quot;,
+    &quot;exclude&quot;: [
+        &quot;admin{,/**}&quot;,
+        &quot;blog/*/edit&quot;,
+        &quot;/^(drafts|preview)(\\/|$)/i&quot;
+    ]
+}</code></pre></div><p>A glob&#39;s <code>*</code> matches within one segment of the path and <code>**</code> across segments, so <code>admin/**</code> leaves out the pages
+under <code>admin</code> but not <code>admin</code> itself; <code>admin{,/**}</code> leaves out both. In a regular expression, a slash in the path
+needs a backslash, written twice in JSON.</p>
+<p>Pages that only redirect elsewhere are left out too: Angular prerenders a route with <code>redirectTo</code> as a page with a
+<code>&lt;meta http-equiv=&quot;refresh&quot;&gt;</code> to the target, and the sitemap leaves out every page whose refresh has a URL. Set
+<code>skipRedirects</code> to <code>false</code> to list them.</p>
+<h3>Last modified dates</h3>
+<p>A page&#39;s <code>&lt;lastmod&gt;</code> is the date the page itself states in its head, in <code>&lt;meta property=&quot;article:modified_time&quot;&gt;</code>, or
+else <code>&lt;meta property=&quot;og:updated_time&quot;&gt;</code>:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;meta property=&quot;article:modified_time&quot; content=&quot;2026-12-14T10:48:03+01:00&quot;&gt;</code></pre></div><p>The page knows when its content last changed; the build doesn&#39;t, as its files are written anew on every build. So the
+builder never looks at file times, and an app sets the tag from wherever its content&#39;s date lives, such as the CMS
+entry, or the last commit that changed the source.</p>
+<p>Pages that state no date get <code>lastMod</code>, if set (an ISO date or datetime, or <code>today</code>), and otherwise no <code>&lt;lastmod&gt;</code>,
+which is better than a date that isn&#39;t true. A stated date that isn&#39;t a date is reported as a warning and treated as
+none. Set <code>pageLastMod</code> to <code>false</code> to give every page <code>lastMod</code> instead.</p>
+<h3>Generating the sitemap</h3>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-sh">ng run project:sitemap</code></pre></div><h3>Prerendered urls in Angular</h3>
 <p>As described in <a href="https://github.com/angular/angular/issues/16051">#16051</a>, Angular router, by default, removes trailing slashes from urls; however, when serving prerendered pages most web servers add trailing slash which causes unneccessary redirects and degraded SEO performance. To avoid this, consider including the following code in your app configuration (based on <a href="https://github.com/angular/angular/issues/16051#issuecomment-575346573">#16051 (comment)</a>):</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-ts">import { DefaultUrlSerializer, UrlSerializer, UrlTree } from &#39;&#64;angular/router&#39;

@@ -183,14 +183,32 @@
                         </li>
                         <li>
                                     <span class="modifier">Optional</span>
+                                <a href="#exclude" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">exclude</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
                                 <a href="#lastMod" class="reference-link ">
                                     <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">lastMod</span>
                                 </a>
                         </li>
                         <li>
                                     <span class="modifier">Optional</span>
+                                <a href="#pageLastMod" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">pageLastMod</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
                                 <a href="#priority" class="reference-link ">
                                     <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">priority</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#skipRedirects" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">skipRedirects</span>
                                 </a>
                         </li>
                         <li>
@@ -304,6 +322,51 @@
                 <tbody>
                         <tr>
                             <td class="col-md-4">
+                                <a name="exclude"></a>
+                                <span class="name "><b>exclude</b>
+                                    <a href="#exclude">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>exclude:     <code>string[]</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>string[]</code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Routes to leave out, as globs (e.g. <code>admin/**</code>) or regular expressions written as <code>/pattern/flags</code> (e.g. <code>/^(admin|account)/i</code>), matched against the route&#39;s path without the leading slash (e.g. <code>blog/first-post</code>; the root route is an empty string)</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
                                 <a name="lastMod"></a>
                                 <span class="name "><b>lastMod</b>
                                     <a href="#lastMod">
@@ -339,7 +402,52 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-description"><p>Either ISO date, datetime, or a string &#39;today&#39;; last modified date of the pages</p>
+                            <div class="io-description"><p>Either ISO date, datetime, or a string &#39;today&#39;; last modified date of the pages that don&#39;t give their own (see <code>pageLastMod</code>)</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="pageLastMod"></a>
+                                <span class="name "><b>pageLastMod</b>
+                                    <a href="#pageLastMod">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>pageLastMod:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Take a page&#39;s last modified date from its own head, <code>&lt;meta property=&quot;article:modified_time&quot;&gt;</code> or else <code>&lt;meta property=&quot;og:updated_time&quot;&gt;</code>, ahead of <code>lastMod</code>; the build&#39;s files and times never count</p>
 </div>
                         </td>
                     </tr>
@@ -385,6 +493,51 @@
                     <tr>
                         <td class="col-md-4">
                             <div class="io-description"><p>Url priority</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="skipRedirects"></a>
+                                <span class="name "><b>skipRedirects</b>
+                                    <a href="#skipRedirects">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>skipRedirects:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Leave out pages that only redirect elsewhere, as Angular prerenders routes with <code>redirectTo</code> (a <code>&lt;meta http-equiv=&quot;refresh&quot;&gt;</code> with a URL)</p>
 </div>
                         </td>
                     </tr>

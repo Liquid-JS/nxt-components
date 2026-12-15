@@ -1,0 +1,8 @@
+import"./main-TTAF535P.js";var r=`<input class="form-control"
+    aria-label="Color"
+    [value]="color"
+    [style.background]="color"
+    [style.color]="picker.textColorMode('#fff') == 'light' ? '#f8f9fa': '#212529'"
+    #picker="nxtColorPicker"
+    [(nxtColor)]="color" />
+`;export{r as default};
