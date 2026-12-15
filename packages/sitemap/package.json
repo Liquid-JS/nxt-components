@@ -45,6 +45,7 @@
         "globby": "^17.0.0",
         "json-schema-to-typescript": "^16.0.0",
         "rollup": "^4.71.0",
-        "rollup-plugin-copy": "^3.5.0"
+        "rollup-plugin-copy": "^3.5.0",
+        "typescript": ">=6.0 <6.1"
     }
 }
