@@ -44,8 +44,8 @@
     },
     "exports": {
         ".": "./src/public-api.ts",
-        "./extras": "./extras/src/public_api.ts",
-        "./line-numbers": "./line-numbers/src/public_api.ts"
+        "./extras": "./src/extras/public_api.ts",
+        "./line-numbers": "./src/line-numbers/public_api.ts"
     },
     "devDependencies": {
         "@types/trusted-types": "^2.0.7"

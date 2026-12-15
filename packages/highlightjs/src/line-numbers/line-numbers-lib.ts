@@ -1,4 +1,4 @@
-import { LineNumbersOptions } from '../../src/lib/highlight.model'
+import { LineNumbersOptions } from '../lib/highlight.model'
 
 export function activateLineNumbers(document: Document) {
     const TABLE_NAME = 'hljs-ln'

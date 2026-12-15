@@ -46,8 +46,8 @@
     },
     "exports": {
         ".": "./src/public-api.ts",
-        "./moment-adapter": "./moment-adapter/src/public-api.ts",
-        "./native-adapter": "./native-adapter/src/public-api.ts",
+        "./moment-adapter": "./src/moment-adapter/public-api.ts",
+        "./native-adapter": "./src/native-adapter/public-api.ts",
         "./assets/picker.scss": {
             "default": "./assets/picker.scss"
         }

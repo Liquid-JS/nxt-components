@@ -1,7 +1,7 @@
 export { MomentDateTimeAdapterOptions, NXT_MOMENT_DATE_TIME_ADAPTER_OPTIONS } from './date-time-adapter.class'
 import { LOCALE_ID, Provider } from '@angular/core'
-import { DateTimeAdapter } from '../../src/lib/class/date-time-adapter.class'
-import { NXT_DATE_TIME_FORMATS } from '../../src/lib/class/date-time-format.class'
+import { DateTimeAdapter } from '../lib/class/date-time-adapter.class'
+import { NXT_DATE_TIME_FORMATS } from '../lib/class/date-time-format.class'
 import { MomentDateTimeAdapter, NXT_MOMENT_DATE_TIME_ADAPTER_OPTIONS } from './date-time-adapter.class'
 import { NXT_MOMENT_DATE_TIME_FORMATS } from './date-time-format.class'
 

@@ -1,4 +1,4 @@
-import { DateTimeFormats } from '../../src/lib/class/date-time-format.class'
+import { DateTimeFormats } from '../lib/class/date-time-format.class'
 
 /**
  * @internal
