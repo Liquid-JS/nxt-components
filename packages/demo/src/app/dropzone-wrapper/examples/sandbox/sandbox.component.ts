@@ -1,6 +1,5 @@
 import { Component, ViewEncapsulation, computed, signal, viewChild } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-// eslint-disable-next-line @import/no-extraneous-dependencies
 import Dropzone, { DropzoneFile } from 'dropzone'
 import { DropzoneComponent, DropzoneConfig, DropzoneDirective } from 'nxt-dropzone-wrapper'
 
