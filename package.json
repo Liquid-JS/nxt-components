@@ -24,8 +24,8 @@
         "test:puppeteer": "yarn cross-env-shell CHROME_BIN=$(node -e 'console.log(await import(\"puppeteer\").then(({ executablePath }) => executablePath()));') 'yarn test'",
         "lint": "yarn workspaces foreach -vipA -j unlimited run lint",
         "lint:fix": "yarn workspaces foreach -vipA -j unlimited run lint:fix",
-        "lint:md": "remark-hugo-lint",
-        "lint:md:fix": "remark-hugo-lint --fix",
+        "lint:md": "remark-hugo-lint ':!*CHANGELOG.md'",
+        "lint:md:fix": "remark-hugo-lint --fix ':!*CHANGELOG.md'",
         "lint:html": "yarn workspaces foreach -vipA -j unlimited run lint:html",
         "lint:sass": "yarn workspaces foreach -vipA -j unlimited run lint:sass",
         "lint:sass:fix": "yarn workspaces foreach -vipA -j unlimited run lint:sass:fix",
@@ -34,7 +34,6 @@
         "pages:publish": "yarn pages && ngh --dir docs",
         "scripts:add404": "ts-node scripts/add-404.ts",
         "scripts:min-version": "ts-node scripts/min-version.ts",
-        "version": "yarn lint:md:fix",
         "release": "lerna version --sync-workspace-lock",
         "publish": "yarn build && node scripts/publish.ts"
     },
