@@ -1,6 +1,7 @@
 {
     "recommendations": [
         "angular.ng-template",
+        "hitkodev.vscode-remark-hugo",
         "dbaeumer.vscode-eslint",
         "stylelint.vscode-stylelint"
     ]

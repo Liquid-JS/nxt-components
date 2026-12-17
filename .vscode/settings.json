@@ -29,6 +29,9 @@
     "[html]": {
         "editor.defaultFormatter": "vscode.html-language-features"
     },
+    "[markdown]": {
+        "editor.defaultFormatter": "HitkoDev.vscode-remark-hugo"
+    },
     "stylelint.validate": [
         "css",
         "less",
